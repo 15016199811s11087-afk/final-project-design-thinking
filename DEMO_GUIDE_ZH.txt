@@ -2,7 +2,8 @@ BANDAI — Worlds of Play 台上示範
 Final project design thinking｜網站設計原型
 
 準備
-• 本地：喺呢個資料夾執行 node serve.mjs，再開 http://127.0.0.1:4180。
+• 直接開 GitHub 網站：https://15016199811s11087-afk.github.io/final-project-design-thinking/
+• 本地：喺呢個資料夾執行 python3 -m http.server 4180，再開 http://127.0.0.1:4180。
 • 用網頁伺服器開，唔好直接雙擊 index.html；網站已附本地字體同 3D 程式。
 • 頂部「繁中／English」可切換語言；手機按右上角選單開分頁。
 • 原型並非官方 BANDAI 網站，唔會進行真實交易或提供實物獎賞。

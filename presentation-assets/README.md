@@ -1,0 +1,1 @@
+Historical Sticker Quest presentation assets. The old QR files in this folder retain the earlier chatgpt.site address. For the current public GitHub Pages website use https://15016199811s11087-afk.github.io/final-project-design-thinking/ .

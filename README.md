@@ -2,6 +2,8 @@
 
 A bilingual, interactive BANDAI product-experience concept for CIS161. This repository contains only the public demonstration website and its source credits.
 
+**[Open the public website](https://15016199811s11087-afk.github.io/final-project-design-thinking/)** — no sign-in required.
+
 ## Website experiences
 
 - Red-and-white brand storytelling and BANDAI history.
