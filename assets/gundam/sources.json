@@ -1,0 +1,17 @@
+{
+  "rg-unicorn": {
+    "page": "https://www.bandaispirits.co.jp/products/search/detail.php?grp_id=5325&prd_id=4549660167419000",
+    "image": "https://bandai-a.akamaihd.net/bc/img/model/b/1000117156_1.jpg",
+    "bytes": 36393
+  },
+  "mgex-unicorn": {
+    "page": "https://www.bandaispirits.co.jp/products/search/detail.php?grp_id=5325&prd_id=4573102602770000",
+    "image": "https://bandai-a.akamaihd.net/bc/img/model/b/1000150001_1.jpg",
+    "bytes": 46243
+  },
+  "rg-rx78": {
+    "page": "https://www.bandaispirits.co.jp/products/search/detail.php?grp_id=5325&prd_id=4573102671554000",
+    "image": "https://bandai-a.akamaihd.net/bc/img/model/b/1000215609_1.jpg",
+    "bytes": 51191
+  }
+}

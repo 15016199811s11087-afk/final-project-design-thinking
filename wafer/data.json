@@ -1,0 +1,374 @@
+{
+  "title": "Demon Slayer Sticker Quest",
+  "series": 16,
+  "total": 39,
+  "secretCount": 3,
+  "items": [
+    {
+      "id": "16-01",
+      "name": "Tanjiro Kamado",
+      "originalName": "竈門炭治郎",
+      "rarity": "Super Rare",
+      "secret": false,
+      "image": "assets/16-01.png",
+      "zhName": "竈門炭治郎"
+    },
+    {
+      "id": "16-02",
+      "name": "Inosuke Hashibira",
+      "originalName": "嘴平伊之助",
+      "rarity": "Super Rare",
+      "secret": false,
+      "image": "assets/16-02.png",
+      "zhName": "嘴平伊之助"
+    },
+    {
+      "id": "16-03",
+      "name": "Zenitsu Agatsuma",
+      "originalName": "我妻善逸",
+      "rarity": "Super Rare",
+      "secret": false,
+      "image": "assets/16-03.png",
+      "zhName": "我妻善逸"
+    },
+    {
+      "id": "16-04",
+      "name": "Kanao Tsuyuri",
+      "originalName": "栗花落カナヲ",
+      "rarity": "Super Rare",
+      "secret": false,
+      "image": "assets/16-04.png",
+      "zhName": "栗花落香奈乎"
+    },
+    {
+      "id": "16-05",
+      "name": "Genya Shinazugawa",
+      "originalName": "不死川玄弥",
+      "rarity": "Super Rare",
+      "secret": false,
+      "image": "assets/16-05.png",
+      "zhName": "不死川玄彌"
+    },
+    {
+      "id": "16-06",
+      "name": "Muichiro Tokito",
+      "originalName": "時透無一郎",
+      "rarity": "Super Rare",
+      "secret": false,
+      "image": "assets/16-06.png",
+      "zhName": "時透無一郎"
+    },
+    {
+      "id": "16-07",
+      "name": "Mitsuri Kanroji",
+      "originalName": "甘露寺蜜璃",
+      "rarity": "Super Rare",
+      "secret": false,
+      "image": "assets/16-07.png",
+      "zhName": "甘露寺蜜璃"
+    },
+    {
+      "id": "16-08",
+      "name": "Sanemi Shinazugawa",
+      "originalName": "不死川実弥",
+      "rarity": "Super Rare",
+      "secret": false,
+      "image": "assets/16-08.png",
+      "zhName": "不死川實彌"
+    },
+    {
+      "id": "16-09",
+      "name": "Obanai Iguro",
+      "originalName": "伊黒小芭内",
+      "rarity": "Super Rare",
+      "secret": false,
+      "image": "assets/16-09.png",
+      "zhName": "伊黑小芭內"
+    },
+    {
+      "id": "16-10",
+      "name": "Gyomei Himejima",
+      "originalName": "悲鳴嶼行冥",
+      "rarity": "Super Rare",
+      "secret": false,
+      "image": "assets/16-10.png",
+      "zhName": "悲鳴嶼行冥"
+    },
+    {
+      "id": "16-11",
+      "name": "Giyu Tomioka",
+      "originalName": "冨岡義勇",
+      "rarity": "Super Rare",
+      "secret": false,
+      "image": "assets/16-11.png",
+      "zhName": "富岡義勇"
+    },
+    {
+      "id": "16-12",
+      "name": "Zenitsu and Kaigaku",
+      "originalName": "我妻善逸＆獪岳",
+      "rarity": "Super Rare",
+      "secret": false,
+      "image": "assets/16-12.png",
+      "zhName": "我妻善逸與獪岳"
+    },
+    {
+      "id": "16-13",
+      "name": "Shinobu and Kanae Kocho",
+      "originalName": "胡蝶しのぶ＆胡蝶カナエ",
+      "rarity": "Super Rare",
+      "secret": false,
+      "image": "assets/16-13.png",
+      "zhName": "胡蝶忍與胡蝶香奈惠"
+    },
+    {
+      "id": "16-14",
+      "name": "Inosuke and the elderly woman",
+      "originalName": "嘴平伊之助＆お婆さん",
+      "rarity": "Super Rare",
+      "secret": false,
+      "image": "assets/16-14.png",
+      "zhName": "嘴平伊之助與婆婆"
+    },
+    {
+      "id": "16-15",
+      "name": "Hakuji",
+      "originalName": "狛治",
+      "rarity": "Super Rare",
+      "secret": false,
+      "image": "assets/16-15.png",
+      "zhName": "狛治"
+    },
+    {
+      "id": "16-16",
+      "name": "Keizo",
+      "originalName": "慶蔵",
+      "rarity": "Super Rare",
+      "secret": false,
+      "image": "assets/16-16.png",
+      "zhName": "慶藏"
+    },
+    {
+      "id": "16-17",
+      "name": "Koyuki",
+      "originalName": "恋雪",
+      "rarity": "Super Rare",
+      "secret": false,
+      "image": "assets/16-17.png",
+      "zhName": "戀雪"
+    },
+    {
+      "id": "16-18",
+      "name": "Kokushibo",
+      "originalName": "黒死牟",
+      "rarity": "Super Rare",
+      "secret": false,
+      "image": "assets/16-18.png",
+      "zhName": "黑死牟"
+    },
+    {
+      "id": "16-19",
+      "name": "Zenitsu Agatsuma",
+      "originalName": "我妻善逸",
+      "rarity": "Super Rare",
+      "secret": false,
+      "image": null,
+      "zhName": "我妻善逸"
+    },
+    {
+      "id": "16-20",
+      "name": "Muzan Kibutsuji",
+      "originalName": "鬼舞辻無惨",
+      "rarity": "Super Rare",
+      "secret": false,
+      "image": "assets/16-20.png",
+      "zhName": "鬼舞辻無慘"
+    },
+    {
+      "id": "16-21",
+      "name": "Tanjiro Kamado",
+      "originalName": "竈門炭治郎",
+      "rarity": "Goku Rare",
+      "secret": false,
+      "image": "assets/16-21.png",
+      "zhName": "竈門炭治郎"
+    },
+    {
+      "id": "16-22",
+      "name": "Giyu Tomioka",
+      "originalName": "冨岡義勇",
+      "rarity": "Goku Rare",
+      "secret": false,
+      "image": "assets/16-22.png",
+      "zhName": "富岡義勇"
+    },
+    {
+      "id": "16-23",
+      "name": "Akaza",
+      "originalName": "猗窩座",
+      "rarity": "Goku Rare",
+      "secret": false,
+      "image": "assets/16-23.png",
+      "zhName": "猗窩座"
+    },
+    {
+      "id": "16-24",
+      "name": "Zenitsu Agatsuma",
+      "originalName": "我妻善逸",
+      "rarity": "Goku Rare",
+      "secret": false,
+      "image": "assets/16-24.png",
+      "zhName": "我妻善逸"
+    },
+    {
+      "id": "16-25",
+      "name": "Kaigaku",
+      "originalName": "獪岳",
+      "rarity": "Goku Rare",
+      "secret": false,
+      "image": "assets/16-25.png",
+      "zhName": "獪岳"
+    },
+    {
+      "id": "16-26",
+      "name": "Shinobu Kocho",
+      "originalName": "胡蝶しのぶ",
+      "rarity": "Goku Rare",
+      "secret": false,
+      "image": "assets/16-26.png",
+      "zhName": "胡蝶忍"
+    },
+    {
+      "id": "16-27",
+      "name": "Kanao Tsuyuri",
+      "originalName": "栗花落カナヲ",
+      "rarity": "Goku Rare",
+      "secret": false,
+      "image": "assets/16-27.png",
+      "zhName": "栗花落香奈乎"
+    },
+    {
+      "id": "16-28",
+      "name": "Doma",
+      "originalName": "童磨",
+      "rarity": "Goku Rare",
+      "secret": false,
+      "image": "assets/16-28.png",
+      "zhName": "童磨"
+    },
+    {
+      "id": "16-29",
+      "name": "Tanjiro Kamado",
+      "originalName": "竈門炭治郎",
+      "rarity": "Infinity Rare",
+      "secret": false,
+      "image": "assets/16-29.png",
+      "zhName": "竈門炭治郎"
+    },
+    {
+      "id": "16-30",
+      "name": "Shinobu Kocho",
+      "originalName": "胡蝶しのぶ",
+      "rarity": "Infinity Rare",
+      "secret": false,
+      "image": "assets/16-30.png",
+      "zhName": "胡蝶忍"
+    },
+    {
+      "id": "16-31",
+      "name": "Zenitsu Agatsuma",
+      "originalName": "我妻善逸",
+      "rarity": "Infinity Rare",
+      "secret": false,
+      "image": "assets/16-31.png",
+      "zhName": "我妻善逸"
+    },
+    {
+      "id": "16-32",
+      "name": "Zenitsu, Kaigaku and Jigoro",
+      "originalName": "我妻善逸＆獪岳＆桑島慈悟郎",
+      "rarity": "Secret",
+      "secret": true,
+      "image": null,
+      "zhName": "我妻善逸、獪岳與桑島慈悟郎"
+    },
+    {
+      "id": "16-33",
+      "name": "Hakuji and Koyuki",
+      "originalName": "狛治＆恋雪",
+      "rarity": "Secret",
+      "secret": true,
+      "image": null,
+      "zhName": "狛治與戀雪"
+    },
+    {
+      "id": "16-34",
+      "name": "Koyuki and Hakuji",
+      "originalName": "恋雪＆狛治",
+      "rarity": "Secret",
+      "secret": true,
+      "image": null,
+      "zhName": "戀雪與狛治"
+    },
+    {
+      "id": "16-35",
+      "name": "Tanjiro Kamado",
+      "originalName": "竈門炭治郎",
+      "rarity": "5th Rare",
+      "secret": false,
+      "image": "assets/16-35.png",
+      "zhName": "竈門炭治郎"
+    },
+    {
+      "id": "16-36",
+      "name": "Giyu Tomioka",
+      "originalName": "冨岡義勇",
+      "rarity": "5th Rare",
+      "secret": false,
+      "image": "assets/16-36.png",
+      "zhName": "富岡義勇"
+    },
+    {
+      "id": "16-37",
+      "name": "Kanao Tsuyuri",
+      "originalName": "栗花落カナヲ",
+      "rarity": "5th Rare",
+      "secret": false,
+      "image": "assets/16-37.png",
+      "zhName": "栗花落香奈乎"
+    },
+    {
+      "id": "16-38",
+      "name": "Zenitsu Agatsuma",
+      "originalName": "我妻善逸",
+      "rarity": "5th Rare",
+      "secret": false,
+      "image": "assets/16-38.png",
+      "zhName": "我妻善逸"
+    },
+    {
+      "id": "16-39",
+      "name": "Shinobu Kocho",
+      "originalName": "胡蝶しのぶ",
+      "rarity": "5th Rare",
+      "secret": false,
+      "image": "assets/16-39.png",
+      "zhName": "胡蝶忍"
+    }
+  ],
+  "sources": [
+    {
+      "title": "BANDAI official Series 16 product",
+      "url": "https://www.bandai.co.jp/candy/products/2026/4570117934162000.html"
+    },
+    {
+      "title": "ToySanta numbered lineup crosscheck",
+      "url": "https://shop.toysanta.jp/?pid=194360314"
+    },
+    {
+      "title": "Fullahead numbered lineup crosscheck",
+      "url": "https://fullahead-shokugan.com/shopbrand/kimetu-dsw16"
+    }
+  ],
+  "artNote": "35 verified official sample crops; four images remain pending (16-19 and secret IDs16-32/33/34). Catalogue IDs and rarity mappings are crosschecked with retailer lists. Traditional Chinese display names are localised, not an official Chinese product checklist."
+}

@@ -1,0 +1,31 @@
+{
+  "created": "2026-12-02",
+  "mode": "built-in ImageGen",
+  "reference_use": "The supplied social screenshot was used only as a visual style reference; no UI, post text or personal profile was reproduced.",
+  "images": [
+    {
+      "name": "gundam-hero",
+      "prompt": "Use case: product-mockup. Reference image is ONLY a style/composition reference: ignore all phone UI, social app text and existing poster typography. Create an original premium collector Gunpla model photography concept, sharply detailed realistic injection-moulded plastic, fine panel lines, subtle model decals without readable wording, elegant studio lighting, grey-white backdrop, crisp product detail, no people, no text, no logos, no watermark. It must look like a high-end scale-model editorial photograph, not an anime drawing or a game screenshot. Wide 16:9 website hero composition. Subject RX-0 Unicorn Gundam in Destroy Mode, accurate recognisable white segmented armour, exposed glowing pink-red psycho-frame seams, deep navy chest, golden split V-fin, red chin, camera low and close to the head and upper torso. Subject fills right two thirds, cropped dramatically at upper legs, clean white negative space on left third for editable huge BANDAI text. Fine pale red rimlight and long soft studio shadows, confident premium engineering mood.",
+      "reference": "User-supplied Gunpla photography style screenshot",
+      "mode": "built-in ImageGen"
+    },
+    {
+      "name": "poster-unicorn",
+      "prompt": "Use case: product-mockup. Reference image is ONLY a style/composition reference: ignore all phone UI, social app text and existing poster typography. Create an original premium collector Gunpla model photography concept, sharply detailed realistic injection-moulded plastic, fine panel lines, subtle model decals without readable wording, elegant studio lighting, grey-white backdrop, crisp product detail, no people, no text, no logos, no watermark. It must look like a high-end scale-model editorial photograph, not an anime drawing or a game screenshot. Vertical 2:3 collector poster. Subject RX-0 Unicorn Gundam in Unicorn Mode, closed white armour, SINGLE white horn, narrow closed face visor, no split V-fin, deep navy torso details, shoulder and chest close-up with right three-quarter view. Mechanical seams and scale-model finish, minimal cool light grey background, one tiny restrained red rim light. Keep entire horn and head comfortably inside frame. Main head fills upper half, chest bottom half, a narrow clean margin on right for later editable unit labels.",
+      "reference": "User-supplied Gunpla photography style screenshot",
+      "mode": "built-in ImageGen"
+    },
+    {
+      "name": "poster-rx78",
+      "prompt": "Use case: product-mockup. Reference image is ONLY a style/composition reference: ignore all phone UI, social app text and existing poster typography. Create an original premium collector Gunpla model photography concept, sharply detailed realistic injection-moulded plastic, fine panel lines, subtle model decals without readable wording, elegant studio lighting, grey-white backdrop, crisp product detail, no people, no text, no logos, no watermark. It must look like a high-end scale-model editorial photograph, not an anime drawing or a game screenshot. Vertical 2:3 collector poster. Subject the classic RX-78-2 Gundam, white angular face and armour, iconic yellow V-fin, red chin, blue chest and yellow chest vents. Cinematic close-up head and upper chest, three-quarter view facing slightly left, highly detailed hard-surface model kit textures and restrained studio shadows on light grey. Entire antenna/horns comfortably inside the frame. No words or technical spec blocks baked into the image.",
+      "reference": "User-supplied Gunpla photography style screenshot",
+      "mode": "built-in ImageGen"
+    },
+    {
+      "name": "poster-sazabi",
+      "prompt": "Use case: product-mockup. Reference image is ONLY a style/composition reference: ignore all phone UI, social app text and existing poster typography. Create an original premium collector Gunpla model photography concept, sharply detailed realistic injection-moulded plastic, fine panel lines, subtle model decals without readable wording, elegant studio lighting, grey-white backdrop, crisp product detail, no people, no text, no logos, no watermark. It must look like a high-end scale-model editorial photograph, not an anime drawing or a game screenshot. Vertical 2:3 collector poster. Subject MSN-04 Sazabi, bulky curved crimson red armour, recognisable swept horned helmet, narrow black visor with glowing green mono-eye, layered red chest armour and dark mechanical joints. Dramatic three-quarter head/chest portrait, powerful polished model kit finish with fine scale panel lines and subtle weathering, premium light grey studio background, no flames or space battle. Keep entire horn and helmet comfortably inside frame. No words or labels.",
+      "reference": "User-supplied Gunpla photography style screenshot",
+      "mode": "built-in ImageGen"
+    }
+  ]
+}

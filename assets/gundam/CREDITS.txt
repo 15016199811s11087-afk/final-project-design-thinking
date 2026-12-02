@@ -1,0 +1,26 @@
+GUNDAM EXPERIENCE MODULE
+
+Original geometry: stylised RX-0-inspired interactive assembly created for this academic prototype. Not an official BANDAI CAD model, not a parts-accurate building guide, and not derived from a downloaded model.
+
+Unicorn Gundam character/mechanical design rights: SOTSU / SUNRISE. Official product images: BANDAI SPIRITS.
+
+Machine/transformation reference: https://gget.ggame.jp/en/titles/detail.php?t=i3gcv8kx
+Official original title site redirects to the current Gundam portal: https://www.gundam-unicorn.net/ova/ms/01.html
+
+Three.js r170: https://registry.npmjs.org/three/-/three-0.170.0.tgz ; MIT license retained in ../vendor/three-LICENSE.txt. No external CDN runtime dependency.
+
+A CC-BY Unicorn model was considered, but its download endpoint required authorisation. It was not downloaded, extracted from a viewer or used in this prototype.
+
+AI concept posters are labelled separately from the actual official merchandise photographs. Product prices and availability are not asserted locally.
+
+rg-unicorn
+https://www.bandaispirits.co.jp/products/search/detail.php?grp_id=5325&prd_id=4549660167419000
+https://bandai-a.akamaihd.net/bc/img/model/b/1000117156_1.jpg
+
+mgex-unicorn
+https://www.bandaispirits.co.jp/products/search/detail.php?grp_id=5325&prd_id=4573102602770000
+https://bandai-a.akamaihd.net/bc/img/model/b/1000150001_1.jpg
+
+rg-rx78
+https://www.bandaispirits.co.jp/products/search/detail.php?grp_id=5325&prd_id=4573102671554000
+https://bandai-a.akamaihd.net/bc/img/model/b/1000215609_1.jpg

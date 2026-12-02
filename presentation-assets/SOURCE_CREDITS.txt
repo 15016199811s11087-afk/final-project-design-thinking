@@ -1,0 +1,65 @@
+SOURCE CREDITS
+Demon Slayer Sticker Quest academic concept proposal
+
+OFFICIAL PRODUCT AND STICKER SAMPLE ART
+BANDAI Candy, Niformation Demon Slayer Deformed Sticker Wafers Series 16
+https://www.bandai.co.jp/candy/products/2026/4570117934162000.html
+https://www.bandai.co.jp/catalog/item.php?jan_cd=4570117934162000
+Copyright: ©吾峠呼世晴／集英社・アニプレックス・ufotable
+Official sample images are used to explain the existing product and within
+academic interface mockups. They do not show all 39 individual designs.
+
+ITEM NUMBER AND CHARACTER CROSSCHECK
+https://shop.toysanta.jp/?pid=194360314
+https://fullahead-shokugan.com/shopbrand/kimetu-dsw16
+These retailer sources support the item mappings used in the prototype.
+They are not described as an official BANDAI numbered checklist.
+
+PUBLIC COMMUNITY OBSERVATIONS
+Two public posts in the Facebook group 威化餅卡交流/買賣(香港區),
+directly observed on 30 November 2026:
+https://www.facebook.com/groups/4054316554650115/?multi_permalinks=27682010221454083&hoisted_section_header_type=recently_seen
+https://www.facebook.com/groups/4054316554650115/?multi_permalinks=28960777433577349&hoisted_section_header_type=recently_seen
+The first concerns Demon Slayer Series 15. The second concerns adjacent
+Gundam collecting. Two additional public posts and product-image excerpts
+were observed on 2 December 2026:
+https://www.facebook.com/groups/4054316554650115/posts/29289890240666065/
+https://www.facebook.com/groups/4054316554650115/posts/29229179670070456/
+These concern a mixed sale photograph containing Demon Slayer designs
+(edition not verified) and an adjacent The Apothecary Diaries wanted-item
+graphic. The Series 15 photo was revisited without counting it as a new post.
+Three product-only excerpts exclude poster names, avatars and browser UI.
+None of these observations is a usability test of Sticker Quest.
+
+AI CONCEPT ILLUSTRATIONS
+Nine original presentation illustrations generated using the built in OpenAI
+ImageGen tool from user supplied style and avatar references. Longki is the
+personalised concept guide. AI scenes and sticker motifs are illustrative,
+not official product evidence or photographs of participants or real events.
+The individual prompts are in AI_Artwork/AI_IMAGE_PROMPTS.txt in the package.
+
+PROTOTYPE SCREENS AND BOARDS
+Original static interface mockups and diagrams created for this proposal.
+Quantities, task points, profiles and exchanges are demonstration data.
+The earlier static screens show design-stage concepts. The new product-extension
+board includes a working QR linking to the deployed interactive prototype.
+All exchange partners remain simulated; no actual exchange is represented.
+
+OFFICIAL BANDAI LOGO
+https://www.bandai.co.jp/images/renew/common/logo_bandai.png
+Original logo proportions and colours retained in the student proposal.
+
+WORKING QR AND INTERACTIVE PROTOTYPE
+https://longki-demon-slayer-sticker-quest.xiaolongki0926.chatgpt.site
+QR generated locally from the deployed public URL and decoded to verify its
+payload. Data remains in the browser. No real users or shared trading service.
+
+DECEMBER 2 UPDATE
+Three additional built-in ImageGen illustrations: pack_registration.png,
+ten_pack_reward.png and bilingual_catalogue.png. Exact prompts and generation
+mode are in AI_IMAGE_PROMPTS_V2.txt. These depict a proposed loyalty campaign
+and concept interface, not official sticker designs or an existing offer.
+The website contains 35 verified official artwork crops across 39 numbered
+slots; 16-19, 16-32, 16-33 and 16-34 have no supplied official sample image.
+The crop provenance was checked against the official collages and the cited
+retailer catalogue mappings. No Facebook participant identities are included.

@@ -1,0 +1,42 @@
+{
+  "card": {
+    "file": "assets/bs76-cx03-user.png",
+    "source": "User attachment codex-clipboard-4c5c60e1-87aa-4ea4-94a7-c89ca5996ae5.png",
+    "sha256": "dcd7f79cfdbdb726315d8b485fcd396acbf66ebfe7ccd5a18f37a22f16e1babe",
+    "source_dimensions": [
+      640,
+      640
+    ],
+    "display": "Original PNG unchanged. CSS hides only outside side gutters at x0..99 and x540..639. Displayed source region x100..539,y0..639 includes the entire printed card face. Full source is also available in the reader dialog."
+  },
+  "official_identity": {
+    "id": "BS76-CX03",
+    "name_ja": "光虫の旗手ファラ",
+    "rarity": "契約X",
+    "image_variant": "User-supplied image carries SECRET label",
+    "source": "https://www.battlespirits.com/cardlist/index.php?prodid=62298&search=true"
+  },
+  "product_packaging": {
+    "file": "assets/holo/bs76-booster.png",
+    "source": "https://www.battlespirits.com/renewal/images/product/booster/bs76/img_item01.png",
+    "page": "https://www.battlespirits.com/product/booster/booster-76.php"
+  },
+  "foil_code": {
+    "upstream": "https://github.com/simeydotme/pokemon-cards-css",
+    "author": "Simon Goellner / @simeydotme",
+    "license": "GPL-3.0",
+    "bundled_license": "licenses/pokemon-cards-css-LICENSE.txt",
+    "copied_assets": [
+      "glitter.png",
+      "geometric.png",
+      "grain.webp"
+    ],
+    "adaptation": "Scoped upstream base and secret-rare CSS; same shine/glare layer order and blend modes, modest opacity and gradient attenuation over printed rules for readability. No Pokémon card images, logos or backs used."
+  },
+  "reverse": "Original typographic experience reverse, clearly labelled as a concept; not an official Battle Spirits back.",
+  "video_reference": {
+    "user_url": "https://v.douyin.com/JopEEc4ryCQ/",
+    "resolved_url": "https://www.douyin.com/video/7697880325866687779",
+    "status": "Root observed sign-in gate; exact video was not viewed. Effect follows the user description, not a claimed frame-by-frame reproduction."
+  }
+}
