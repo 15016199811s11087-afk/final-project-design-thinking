@@ -24,13 +24,21 @@ The scoped foil CSS and the `glitter.png`, `geometric.png` and `grain.webp` text
 
 The user's [Douyin reference](https://v.douyin.com/JopEEc4ryCQ/) resolved to [video 7697880325866687779](https://www.douyin.com/video/7697880325866687779). A sign-in gate prevented viewing the video. The site follows the user's description of a glowing, rotating card; it is not claimed to reproduce unseen video frames or use the video's code or media.
 
-## Gundam: original interactive mesh
+## Gundam: detailed transformation showcase
 
-The rotating RX-0-inspired mesh is original, stylised geometry assembled for this interaction prototype in `modules/gundam.js`. It is not an official BANDAI CAD asset, a parts-accurate kit, a downloaded third-party model or an assembly guide. Its transformation illustrates the proposed experience rather than claiming exact mechanical reproduction. Mechanical and character design rights: SOTSU / SUNRISE.
+The primary **Transformation showcase** presents [Gundam Unicorn Transform](https://sketchfab.com/3d-models/gundam-unicorn-transform-42163d32995d4aa0bdf983f035b4d3dc) by [kurojishi](https://sketchfab.com/kurojishi), through the author's public Sketchfab embed. The public model metadata checked on 2 December 2026 records **377,328 triangles** and an original **8.708-second transformation animation**. The site's ACTIVATE NT-D / RETURN TO UNICORN controls use that existing animation, rather than claiming it as newly authored work.
 
-The machine reference is the [official Gundam RX-0 entry](https://gget.ggame.jp/en/titles/detail.php?t=i3gcv8kx). The older [Unicorn OVA machine page](https://www.gundam-unicorn.net/ova/ms/01.html) now redirects to the current Gundam portal. A third-party model whose download required authorisation was considered but not downloaded, extracted or used.
+The model is **not downloadable** and no redistribution licence is asserted. No author mesh, texture or animation file is downloaded, copied into this repository or redistributed. The author's visible viewer branding is preserved, and a linked author credit remains below the experience. The public embed and its source record are documented in `assets/gundam/sketchfab-source.json`.
 
-The renderer uses **Three.js r170**, bundled locally at `assets/vendor/three.module.js`. Source: [Three.js package 0.170.0](https://registry.npmjs.org/three/-/three-0.170.0.tgz), [project repository](https://github.com/mrdoob/three.js). The MIT licence and “Copyright © 2010–2024 three.js authors” are preserved in `assets/vendor/three-LICENSE.txt`.
+`modules/sketchfab-unicorn.js` controls the embed using the official [Sketchfab Viewer API](https://sketchfab.com/developers/viewer/functions) and [Viewer SDK 1.12.1](https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js). The viewer requests `dnt: 1`; this is a viewer setting, not a claim that the third-party service makes no network requests. The detailed showcase requires an internet connection and availability of Sketchfab.
+
+## Gundam: separate original assembly exploration
+
+The secondary **Assembly exploration** is a separately authored RX-0-inspired geometry study in `modules/unicorn-model.js`, containing **479 meshes and 43,828 triangles**. It supplies local part markers, equipment descriptions, assembly separation and a staged transformation of approximately **4.8 seconds**. Its geometry and animation are distinct from kurojishi's embedded model and original animation. The approximately nine-second showcase and this local assembly study are labelled as separate experiences.
+
+This procedural study is not official BANDAI CAD, a parts-accurate kit or an assembly guide. Mechanical and character design rights remain with SOTSU / SUNRISE. The machine reference is the [official Gundam RX-0 entry](https://gget.ggame.jp/en/titles/detail.php?t=i3gcv8kx). The older [Unicorn OVA machine page](https://www.gundam-unicorn.net/ova/ms/01.html) now redirects to the current Gundam portal.
+
+The local assembly renderer uses **Three.js r170**, bundled at `assets/vendor/three.module.js`. Source: [Three.js package 0.170.0](https://registry.npmjs.org/three/-/three-0.170.0.tgz), [project repository](https://github.com/mrdoob/three.js). The MIT licence and “Copyright © 2010–2024 three.js authors” are preserved in `assets/vendor/three-LICENSE.txt`.
 
 ## Gundam: actual merchandise photography
 
