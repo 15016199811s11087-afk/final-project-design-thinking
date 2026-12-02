@@ -2,7 +2,7 @@ import * as THREE from '../assets/vendor/three.module.js';
 
 const OFFICIAL = 'https://www.bandaispirits.co.jp/products/search/detail.php?grp_id=5325&prd_id=';
 const MECHANICS = 'https://gget.ggame.jp/en/titles/detail.php?t=i3gcv8kx';
-const cssURL = new URL('./gundam.css', import.meta.url).href;
+const cssURL = new URL('./gundam.css?v=unicorn-20261202', import.meta.url).href;
 const asset = file => new URL('../assets/'+file, import.meta.url).href;
 const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
 
