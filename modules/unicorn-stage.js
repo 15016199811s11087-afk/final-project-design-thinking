@@ -1,5 +1,5 @@
 import * as THREE from '../assets/vendor/three.module.js';
-import {createUnicornModel} from './unicorn-model.js?v=original-unicorn-20261203';
+import {createUnicornModel} from './unicorn-model.js?v=unicorn-refined-20261203';
 
 /** Local renderer for the original student-built mesh. No hosted model or API. */
 export function mountUnicornStage(host,{variant='hero',initialMode=0,lang='en',onToggle=()=>{},onPart=()=>{},labels={}}={}){
@@ -14,14 +14,14 @@ export function mountUnicornStage(host,{variant='hero',initialMode=0,lang='en',o
     return {setMode:()=>{},setSelectedPart:()=>{},resetView:()=>{},dispose(){message.remove();}};
   }
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,variant==='parts'?1.25:1.65));
-  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.97;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.setClearColor(0x07101a,0);renderer.domElement.setAttribute('aria-hidden','true');renderer.domElement.style.touchAction='pan-y';host.prepend(renderer.domElement);
   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(28,1,.1,150);
-  scene.add(new THREE.HemisphereLight(0xd9e8ff,0x26303c,.95));
-  const key=new THREE.DirectionalLight(0xfffaf2,4.4);key.position.set(-6,11,8);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-6,right:6,top:11,bottom:-2});key.shadow.normalBias=.025;key.shadow.bias=-.00005;key.shadow.radius=3;scene.add(key);
-  const fill=new THREE.DirectionalLight(0xc3def8,1.8);fill.position.set(6,5,7);scene.add(fill);
-  const rim=new THREE.DirectionalLight(0xccefff,5.7);rim.position.set(3,9,-6);scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0xd9e8ff,0x26303c,.75));
+  const key=new THREE.DirectionalLight(0xfffaf2,3.5);key.position.set(-6,11,8);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-6,right:6,top:11,bottom:-2});key.shadow.normalBias=.025;key.shadow.bias=-.00005;key.shadow.radius=3;scene.add(key);
+  const fill=new THREE.DirectionalLight(0xc3def8,1.15);fill.position.set(6,5,7);scene.add(fill);
+  const rim=new THREE.DirectionalLight(0xccefff,3.7);rim.position.set(3,9,-6);scene.add(rim);
   const redLight=new THREE.PointLight(0xff1644,0,9,1.6);redLight.position.set(0,4.9,1.5);scene.add(redLight);
   const envCanvas=document.createElement('canvas');envCanvas.width=1024;envCanvas.height=512;
   const ctx=envCanvas.getContext('2d');let environment;
@@ -31,22 +31,22 @@ export function mountUnicornStage(host,{variant='hero',initialMode=0,lang='en',o
     const source=new THREE.CanvasTexture(envCanvas);source.mapping=THREE.EquirectangularReflectionMapping;source.colorSpace=THREE.SRGBColorSpace;
     const generator=new THREE.PMREMGenerator(renderer);environment=generator.fromEquirectangular(source);scene.environment=environment.texture;generator.dispose();source.dispose();
   }
-  const model=createUnicornModel();model.root.rotation.y=yaw;scene.add(model.root);
+  const model=createUnicornModel({equipment:variant==='parts'});model.root.rotation.y=yaw;scene.add(model.root);
   // Share only renderer-owned micro surface maps within this one model instance.
   let seed=641;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
   const pixels=new Uint8Array(128*128*4);for(let i=0;i<pixels.length;i+=4){const n=225+Math.floor(rand()*24);pixels[i]=pixels[i+1]=pixels[i+2]=n;pixels[i+3]=255;}
   const micro=new THREE.DataTexture(pixels,128,128);micro.wrapS=micro.wrapT=THREE.RepeatWrapping;micro.repeat.set(9,9);micro.needsUpdate=true;
-  for(const material of model.materials){if(material.isMeshStandardMaterial&&material.color.r>.65&&material.color.g>.65&&material.color.b>.65&&!material.map){material.roughnessMap=micro;material.envMapIntensity=.85;material.needsUpdate=true;}}
-  const floor=new THREE.Mesh(new THREE.CylinderGeometry(3.35,3.5,.12,96),new THREE.MeshStandardMaterial({color:0x14202c,metalness:.43,roughness:.43}));floor.position.y=-.075;floor.receiveShadow=true;scene.add(floor);
-  const rimRing=new THREE.Mesh(new THREE.TorusGeometry(3.42,.012,5,144),new THREE.MeshBasicMaterial({color:0x7f97aa,transparent:true,opacity:.32}));rimRing.rotation.x=-Math.PI/2;rimRing.position.y=-.008;scene.add(rimRing);
+  for(const material of model.materials){if(material.isMeshStandardMaterial&&material.color.r>.65&&material.color.g>.65&&material.color.b>.65&&!material.map){material.roughnessMap=micro;material.envMapIntensity=.68;material.needsUpdate=true;}}
+  const floor=new THREE.Mesh(new THREE.CylinderGeometry(2.5,2.62,.12,96),new THREE.MeshStandardMaterial({color:0x14202c,metalness:.43,roughness:.43}));floor.position.y=-.075;floor.receiveShadow=true;scene.add(floor);
+  const rimRing=new THREE.Mesh(new THREE.TorusGeometry(2.56,.012,5,144),new THREE.MeshBasicMaterial({color:0x7f97aa,transparent:true,opacity:.32}));rimRing.rotation.x=-Math.PI/2;rimRing.position.y=-.008;scene.add(rimRing);
   const glowCanvas=document.createElement('canvas');glowCanvas.width=glowCanvas.height=64;const gc=glowCanvas.getContext('2d');let glowTexture;
   const glowSprites=[];
   if(gc){const g=gc.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,65,95,.8)');g.addColorStop(.27,'rgba(255,25,70,.28)');g.addColorStop(1,'rgba(255,0,30,0)');gc.fillStyle=g;gc.fillRect(0,0,64,64);glowTexture=new THREE.CanvasTexture(glowCanvas);
     for(const [x,y,size]of [[0,5.45,3.2],[-.5,2.3,1.8],[.5,2.3,1.8]]){const m=new THREE.SpriteMaterial({map:glowTexture,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});const sprite=new THREE.Sprite(m);sprite.position.set(x,y,-.92);sprite.scale.set(size,size,1);model.root.add(sprite);glowSprites.push(sprite);}
   }
-  model.setMode(0);model.root.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model.root);
-  model.setMode(1);model.root.updateMatrixWorld(true);bounds.union(new THREE.Box3().setFromObject(model.root));model.setMode(mode);model.setExploded?.(0);
-  // Ignore sprites when framing the solid machine; they do not define its size.
+  // Frame visible armour only: hidden equipment and glow sprites must not shrink the machine.
+  function visibleBounds(){const result=new THREE.Box3();model.root.updateMatrixWorld(true);model.root.traverse(object=>{if(!object.isMesh)return;let node=object;while(node){if(!node.visible)return;node=node.parent;}if(!object.geometry.boundingBox)object.geometry.computeBoundingBox();result.union(object.geometry.boundingBox.clone().applyMatrix4(object.matrixWorld));});return result;}
+  model.setMode(0);const bounds=visibleBounds();model.setMode(1);bounds.union(visibleBounds());model.setMode(mode);model.setExploded?.(0);
   const size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
   let width=1,height=1;
   function resize(){if(disposed)return;width=Math.max(1,host.clientWidth);height=Math.max(1,host.clientHeight);renderer.setSize(width,height,false);camera.aspect=width/height;
@@ -95,7 +95,7 @@ export function mountUnicornStage(host,{variant='hero',initialMode=0,lang='en',o
   const observer=new ResizeObserver(resize);observer.observe(host);resize();setMode(mode);setSelectedPart(selected);
   const intersection=new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??true;if(visible)dirty=true;},{rootMargin:'180px'});intersection.observe(host);
   function draw(time){if(disposed)return;raf=requestAnimationFrame(draw);if(time-last<30||!visible||document.hidden)return;last=time;
-    model.root.rotation.set(pitch,yaw,0);if(mode>.02)model.animate?.(time);redLight.intensity=mode*5.4;for(const sprite of glowSprites)sprite.material.opacity=mode*.2;
+    model.root.rotation.set(pitch,yaw,0);if(mode>.02)model.animate?.(time);redLight.intensity=mode*1.5;for(const sprite of glowSprites)sprite.material.opacity=mode*.075;
     model.root.updateMatrixWorld(true);updateMarkers();renderer.render(scene,camera);dirty=false;
   }raf=requestAnimationFrame(draw);
   return {setMode,setSelectedPart,resetView,dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(raf);events.abort();observer.disconnect();intersection.disconnect();

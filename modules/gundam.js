@@ -1,9 +1,9 @@
-import {mountUnicornStage} from './unicorn-stage.js?v=original-unicorn-20261203';
-export {createUnicornModel} from './unicorn-model.js?v=original-unicorn-20261203';
+import {mountUnicornStage} from './unicorn-stage.js?v=unicorn-refined-20261203';
+export {createUnicornModel} from './unicorn-model.js?v=unicorn-refined-20261203';
 
 const OFFICIAL = 'https://www.bandaispirits.co.jp/products/search/detail.php?grp_id=5325&prd_id=';
 const MECHANICS = 'https://gget.ggame.jp/en/titles/detail.php?t=i3gcv8kx';
-const cssURL = new URL('./gundam.css?v=original-unicorn-20261203', import.meta.url).href;
+const cssURL = new URL('./gundam.css?v=unicorn-refined-20261203', import.meta.url).href;
 const asset = file => new URL('../assets/' + file, import.meta.url).href;
 
 export async function mountGundam(container, {lang='en', onProgress=()=>{}, completedMissions=[], isComplete=()=>false}={}) {

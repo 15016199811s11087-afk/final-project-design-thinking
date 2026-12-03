@@ -19,9 +19,9 @@ See [Chinese demonstration guide](DEMO_GUIDE_ZH.txt) and [source credits and lic
 
 The original RX-0-inspired model appears directly in the page. Drag to rotate it; click the model or its transformation button to change from Unicorn Mode to Destroy Mode. Click again to restore Unicorn Mode. The approximately 3.2-second transition moves the armour, face cover and split V-fin while revealing the red psycho-frame.
 
-A second view below labels five parts: the head, psycho-frame, Beam Magnum, shield and backpack. Select a marker to read a short description. Inspecting three parts and completing a transformation contributes to the Explorer Passport.
+The main display is unarmed so the white chest armour, ruby psycho-frame, diagonal armour openings and splayed stance remain visible. A second, equipped view below labels five parts: the head, psycho-frame, Beam Magnum, shield and backpack. Select a marker to read a short description. Inspecting three parts and completing a transformation contributes to the Explorer Passport.
 
-`createUnicornModel()` in `modules/unicorn-model.js` builds the geometry and generated surface materials locally. `modules/unicorn-stage.js` renders the model with the bundled Three.js library. This is an original student interaction model based on the Unicorn character design; it is not official BANDAI CAD or a kit assembly guide.
+`createUnicornModel({equipment=true})` in `modules/unicorn-model.js` builds the geometry and generated surface materials locally. `modules/unicorn-stage.js` renders the model with the bundled Three.js library. This is an original student interaction model based on the Unicorn character design; it is not official BANDAI CAD or a kit assembly guide.
 
 ## Run locally
 

@@ -2,21 +2,21 @@ import * as THREE from '../assets/vendor/three.module.js';
 
 /** Original, procedural RX-0 illustration. Every solid, marking and surface is
  * authored here from elementary geometry; no external model or image is used. */
-export function createUnicornModel() {
+export function createUnicornModel({equipment=true}={}) {
   const root=new THREE.Group();root.name='RX-0 / original articulated armour';
   const materials=new Set(),textures=new Set(),moves=[],assemblies=[];
   const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
   const smooth=(v,a,b)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t);};
   const V=p=>new THREE.Vector3(...p);
   const mat=(color,roughness=.32,metalness=.25,extra={})=>{const m=new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});materials.add(m);return m;};
-  const ceramic=mat(0xe7edf0,.31,.22),white=mat(0xfcfdf9,.25,.2),pale=mat(0xb6c5ce,.34,.4);
+  const ceramic=mat(0xe4e6e5,.32,.18),white=mat(0xf8f8f2,.27,.16),pale=mat(0xc3c8c9,.36,.28);
   const navy=mat(0x142638,.29,.5),navyEdge=mat(0x2b4157,.32,.48),frame=mat(0x2c3640,.37,.75);
   const black=mat(0x080e14,.4,.6),steel=mat(0x8496a4,.28,.83),chrome=mat(0xc8dae4,.19,.92);
   const gold=mat(0xf5c348,.24,.74),goldEdge=mat(0x9f6d20,.3,.78),chin=mat(0xd51b36,.27,.35);
   const psycho=mat(0x240006,.48,.06,{emissive:0xff0020,emissiveIntensity:0,envMapIntensity:.08});
   const psychoEdge=mat(0x58000c,.46,.08,{emissive:0xef0029,emissiveIntensity:0,envMapIntensity:.1});
   const eye=mat(0x8effc5,.17,.3,{emissive:0x2cffae,emissiveIntensity:2.2});
-  const sensor=mat(0x761324,.22,.48,{emissive:0xff3554,emissiveIntensity:.3});
+  const sensor=mat(0x169547,.22,.28,{emissive:0x23e56d,emissiveIntensity:.45});
   const thruster=mat(0x79c6ec,.22,.55,{emissive:0x369ef8,emissiveIntensity:.2});
   const decalMaterials=new Map();
   // A small, deterministic ceramic grain is drawn locally, never downloaded.
@@ -72,47 +72,82 @@ export function createUnicornModel() {
     const o=mesh(parent,new THREE.PlaneGeometry(w,h),material,pos,rot);o.castShadow=o.receiveShadow=false;return o;
   }
   function psychoPlate(parent,w,h,d,pos,outline='panel',rot=[0,0,0]){return plate(parent,w,h,d,pos,psycho,outline,rot,.01);}
+  // Solid ceramic infill closes each psycho-frame aperture in Unicorn mode.
+  // It slides inward behind the red insert before the adjacent leaves separate.
+  // The same geometry physically returns during the reverse transformation.
+  function shutter(parent,w,h,pos,outline='panel',delta=[0,.06,-.26],phase=[.07,.43]){
+    const o=plate(parent,w,h,.045,pos,ceramic,outline,[],.006);
+    o.name='Retracting sealed armour insert';move(o,delta,[-.055,0,0],phase);return o;
+  }
   function hatch(parent,w,h,pos,m=ceramic){plate(parent,w,h,.026,pos,navyEdge,'panel',[],.004);plate(parent,w-.015,h-.015,.027,[pos[0],pos[1],pos[2]+.006],m,'panel',[],.004);for(const side of [-1,1])bolt(parent,[pos[0]+side*w*.31,pos[1]+h*.24,pos[2]+.026],.009);}
   function warning(parent,pos,side=1){plate(parent,.07,.07,.007,pos,gold,'panel',[],.001);seam(parent,[[pos[0]-.018,pos[1]-.02,pos[2]+.009],[pos[0]+.018,pos[1]+.02,pos[2]+.009]],.003,black);}
 
-  // Compact, layered navy chest; the armour fully encloses the red frame at rest.
+  // RX-0's white pectoral armour frames two ruby trapezoids. The centre
+  // is a long, tapered white cockpit plate, never a generic navy Gundam chest.
   const body=group(root,'Cockpit / psycho-frame',[0,5.62,0],'frame');assembly(body,[0,.13,0]);
-  loft(body,[[-.71,.43,.27],[-.56,.6,.31],[.18,.78,.34],[.57,.59,.3],[.68,.42,.23]],[0,0,-.06],frame);
-  psychoPlate(body,1.2,.7,.17,[0,.21,.3]);
+  loft(body,[[-.65,.38,.24],[-.45,.55,.29],[.22,.79,.32],[.52,.64,.27],[.64,.43,.22]],[0,0,-.07],frame);
   for(const side of [-1,1]){
-    const breast=group(body,'Sliding breast armour '+side,[side*.365,.22,.365]);
-    loft(breast,[[-.4,.3,.08,0,-.01],[-.31,.4,.16],[.07,.42,.2],[.28,.37,.15],[.36,.25,.08]],[0,0,0],navy,'y',[0,-side*.08,-side*.09]);
-    plate(breast,.65,.13,.09,[0,.245,.16],navyEdge,'wing',[0,0,-side*.07],.013);
-    const vent=vents(breast,.39,.25,[side*.028,-.095,.211],6);vent.rotation.z=-side*.05;
-    plate(breast,.59,.09,.08,[0,-.3,.12],pale,'taper');
-    seam(breast,[[-.22,.15,.21],[.06,.19,.21],[.24,.11,.21]],.004,steel);
-    decal(breast,side<0?'RX-0':'NT-D',.23,.054,[side*.08,.16,.218],[], '#b9c9d5');
-    move(breast,[side*.12,.12,.075],[0,-side*.065,-side*.025],[.26,.7]);
-    const collar=group(body,'Collar armour '+side,[side*.4,.61,-.025]);
-    loft(collar,[[-.11,.34,.29],[-.055,.38,.31],[.1,.32,.25],[.145,.22,.17]],[0,0,0],ceramic,'y',[0,0,-side*.045]);
-    seam(collar,[[-.25,.08,.27],[.13,.08,.27],[.28,.025,.27]],.0035,pale);move(collar,[side*.075,.08,.01],[0,0,-side*.04],[.32,.73]);
-    const flank=group(body,'Side breast armour '+side,[side*.755,-.08,.04]);
-    loft(flank,[[-.5,.09,.2],[-.37,.15,.28],[.19,.16,.3],[.38,.105,.23]],[0,0,0],ceramic,'y',[0,0,side*.07]);
-    plate(flank,.13,.55,.025,[0,-.06,.309],white,'spear');bolt(flank,[0,.19,.31]);move(flank,[side*.11,.025,.035],[0,-side*.035,side*.03],[.32,.76]);
-    psychoPlate(body,.12,.66,.12,[side*.62,-.08,.24],'spear');
-    for(let i=0;i<4;i++)rod(body,[side*.49,-.34-i*.11,-.11],[side*.62,-.29-i*.11,.08],.022,steel);
-    rod(body,[side*.35,-.62,-.05],[side*.28,-1.14,.015],.035,chrome);rod(body,[side*.35,-.62,-.05],[side*.31,-.87,-.025],.061,frame);
+    const mirror=points=>points.map(([x,y])=>[x*side,y]);
+    psychoPlate(body,.66,.39,.13,[side*.43,.15,.4],mirror([[-.5,-.45],[.42,-.29],[.5,.5],[-.4,.3]]));
+    shutter(body,.7,.43,[side*.43,.15,.494],mirror([[-.5,-.45],[.42,-.29],[.5,.5],[-.4,.3]]),[0,.14,-.3]);
+    // Each white upper leaf slides upward, revealing the tilted red window.
+    const breast=group(body,'White pectoral armour '+side,[side*.405,.26,.43]);
+    plate(breast,.78,.48,.18,[0,.06,0],ceramic,mirror([[-.45,-.43],[.5,-.15],[.46,.35],[-.3,.5],[-.5,.17]]),[0,-side*.12,0],.02);
+    plate(breast,.64,.14,.065,[side*.025,.245,.035],white,mirror([[-.5,-.5],[.5,-.5],[.36,.5],[-.4,.35]]),[0,-side*.07,0],.012);
+    seam(breast,[[side*-.19,.15,.115],[side*.13,.17,.115],[side*.27,.09,.115]],.003,pale);
+    decal(breast,side<0?'RX-0':'NT-D',.18,.038,[side*.2,.115,.125]);
+    move(breast,[side*.075,.18,.03],[0,-side*.035,-side*.025],[.27,.7]);
+    const lower=group(body,'White lower chest blade '+side,[side*.43,-.135,.465]);
+    plate(lower,.72,.31,.13,[0,0,0],ceramic,mirror([[-.4,-.5],[.35,-.13],[.5,.5],[-.44,.08]]),[0,-side*.08,0],.019);
+    plate(lower,.4,.065,.035,[side*.04,-.09,.075],white,'taper',[0,0,side*.12]);
+    move(lower,[side*.035,-.095,.065],[.08,0,side*.035],[.29,.76]);
+    const collar=group(body,'Split white collar '+side,[side*.33,.59,-.005]);
+    loft(collar,[[-.075,.27,.25],[.025,.32,.27],[.11,.24,.23],[.15,.14,.16]],[0,0,0],white,'y',[0,0,-side*.08]);
+    plate(collar,.27,.075,.04,[side*.06,.08,.265],pale,'taper');move(collar,[side*.05,.065,0],[0,0,-side*.035],[.32,.73]);
+    const flank=group(body,'Angular white rib armour '+side,[side*.69,-.29,.035]);
+    loft(flank,[[-.27,.09,.16],[-.13,.18,.25],[.2,.17,.26],[.33,.095,.2]],[0,0,0],ceramic,'y',[0,0,side*.16]);
+    plate(flank,.17,.35,.035,[0,-.005,.26],white,'spear');bolt(flank,[0,.13,.28]);move(flank,[side*.1,.015,.035],[0,-side*.04,side*.045],[.32,.76]);
+    psychoPlate(body,.12,.47,.1,[side*.57,-.27,.22],'spear');
+    rod(body,[side*.35,-.6,-.05],[side*.28,-1.07,.015],.027,chrome);rod(body,[side*.35,-.6,-.05],[side*.31,-.84,-.025],.05,frame);
   }
-  const sternum=group(body,'Cockpit hatch',[0,-.29,.49]);
-  plate(sternum,.31,.48,.16,[0,0,0],ceramic,'spear');plate(sternum,.2,.14,.035,[0,.095,.103],white,'face');seam(sternum,[[-.075,-.09,.1],[.075,-.09,.1]],.003,pale);move(sternum,[0,-.14,.075],[.09,0,0],[.34,.75]);
-  cylinder(body,.17,.29,[0,.81,-.04],black,[0,0,0]);cylinder(body,.11,.35,[0,.84,-.04],chrome,[0,0,0]);
-  for(let i=0;i<3;i++){plate(body,.65-i*.025,.15,.52,[0,-.8-i*.145,.015],i===1?ceramic:navy,'taper');plate(body,.28,.042,.04,[0,-.8-i*.145,.295],pale,'panel',[],.005);}
+  const sternum=group(body,'Long tapered cockpit hatch',[0,-.02,.58]);
+  plate(sternum,.49,.98,.19,[0,0,0],ceramic,[[-.29,-.5],[.29,-.5],[.49,.3],[.42,.5],[-.42,.5],[-.49,.3]],[-.04,0,0],.024);
+  plate(sternum,.31,.27,.045,[0,.325,.119],white,'taper');
+  seam(sternum,[[-.14,-.35,.123],[.14,-.35,.123]],.003,pale);
+  move(sternum,[0,-.075,.07],[.045,0,0],[.34,.75]);
+  cylinder(body,.145,.27,[0,.79,-.04],black,[0,0,0]);cylinder(body,.095,.3,[0,.81,-.04],chrome,[0,0,0]);
+  for(let i=0;i<3;i++){
+    plate(body,.64-i*.045,.13,.43,[0,-.74-i*.135,.015],i===1?ceramic:frame,'taper');
+    plate(body,.26,.045,.035,[0,-.74-i*.135,.24],pale,'panel',[],.004);
+  }
+
+  // A continuous white armoured abdomen bridges chest and belt. Only the
+  // narrow joint at the actual waist stays dark; no floating hourglass gap.
+  const abdomen=group(body,'Tapered white abdominal armour',[0,-.78,.39]);
+  plate(abdomen,.6,.7,.19,[0,0,0],ceramic,[[-.29,-.5],[.29,-.5],[.5,.28],[.39,.5],[-.39,.5],[-.5,.28]],[],.022);
+  plate(abdomen,.35,.21,.038,[0,.18,.121],white,'taper');
+  seam(abdomen,[[-.12,-.2,.119],[.12,-.2,.119]],.003,pale);
+  move(abdomen,[0,-.035,.035],[.025,0,0],[.37,.8]);
+  for(const side of [-1,1]){
+    const waistGuard=plate(body,.29,.56,.19,[side*.4,-.78,.2],ceramic,'spear',[0,-side*.15,-side*.14],.018);
+    move(waistGuard,[side*.025,.025,.02],[0,0,-side*.035],[.38,.78]);
+  }
 
   const pelvis=group(root,'Pelvis / articulated skirt',[0,4.12,0],'frame');assembly(pelvis,[0,0,0]);
   loft(pelvis,[[-.26,.47,.27],[-.1,.64,.35],[.17,.63,.34],[.25,.5,.26]],[0,0,0],navy);
-  plate(pelvis,.34,.54,.3,[0,-.15,.365],ceramic,'spear');plate(pelvis,.19,.13,.035,[0,.055,.54],pale,'panel');
+  plate(pelvis,.34,.54,.3,[0,-.15,.365],ceramic,'spear');psychoPlate(pelvis,.2,.32,.08,[0,.015,.49],'taper');shutter(pelvis,.21,.33,[0,.015,.553],'taper',[0,-.045,-.23]);
   const belt=plate(pelvis,.105,.22,.05,[0,-.13,.54],ceramic,'spear');move(belt,[0,-.055,.04],[0,0,0],[.45,.85]);
   for(const side of [-1,1]){
     psychoPlate(pelvis,.12,.28,.07,[side*.1,-.15,.455],'spear');
-    const front=group(pelvis,'Front skirt '+side,[side*.39,-.34,.4]);front.rotation.set(.1,side*.045,-side*.065);
-    loft(front,[[-.53,.25,.048],[-.43,.29,.075],[.16,.27,.105],[.29,.21,.08]],[0,0,0],ceramic);
-    plate(front,.43,.19,.025,[0,-.34,.084],pale,'panel');plate(front,.36,.51,.026,[0,-.01,.112],white,'taper');
-    seam(front,[[-.17,.14,.133],[.16,.14,.133],[.19,.07,.133]],.0035);decal(front,side<0?'RX-0 / 01':'CAUTION',.25,.054,[0,-.17,.136]);bolt(front,[-side*.16,.075,.14],.013);move(front,[side*.075,.005,.09],[.12,0,-side*.055],[.4,.84]);
+    const front=group(pelvis,'Front skirt '+side,[side*.4,-.32,.4]);front.rotation.set(.1,side*.045,-side*.08);
+    psychoPlate(front,.53,.62,.1,[0,-.1,.045],'taper');
+    shutter(front,.55,.65,[0,-.1,.132],'taper',[0,.065,-.21]);
+    const upperSkirt=plate(front,.54,.41,.13,[0,.095,.11],ceramic,[[-.48,-.22],[.4,-.5],[.5,.29],[.27,.5],[-.45,.43]],[],.018);
+    const lowerSkirt=plate(front,.56,.37,.13,[0,-.31,.13],ceramic,[[-.4,-.5],[.34,-.42],[.5,.46],[-.4,.17]],[],.018);
+    seam(front,[[-.17,.17,.184],[.12,.17,.184],[.19,.09,.184]],.003,pale);
+    move(upperSkirt,[side*.018,.045,.015],[0,0,0],[.4,.82]);move(lowerSkirt,[side*.02,-.09,.035],[.04,0,0],[.42,.84]);
+    decal(front,side<0?'RX-0 / 01':'CAUTION',.22,.048,[0,-.3,.21]);bolt(front,[-side*.16,.075,.19],.012);
+    move(front,[side*.055,.005,.09],[.1,0,-side*.055],[.4,.84]);
     const skirt=group(pelvis,'Side skirt '+side,[side*.77,-.3,-.055]);
     loft(skirt,[[-.48,.1,.26],[-.34,.16,.36],[.21,.13,.33],[.31,.08,.24]],[0,0,0],ceramic,'y',[0,0,-side*.12]);
     plate(skirt,.13,.4,.02,[side*.045,-.07,.355],white,'spear');move(skirt,[side*.13,.035,0],[0,0,-side*.13],[.4,.8]);
@@ -120,11 +155,11 @@ export function createUnicornModel() {
   }
 
   // Angular helmet shell, close ear pods, compact mask, recessed twin eyes.
-  const head=group(root,'Helmet / concealed Gundam face',[0,6.86,.015],'head');assembly(head,[0,.47,.03]);
-  loft(head,[[-.35,.22,.2,0,-.025],[-.22,.31,.28,0,-.04],[.12,.34,.29,0,-.055],[.31,.28,.24,0,-.065],[.4,.17,.15,0,-.05]],[0,0,0],ceramic);
+  const head=group(root,'Helmet / concealed Gundam face',[0,6.83,.035],'head');assembly(head,[0,.47,.03]);
+  loft(head,[[-.35,.22,.19,0,-.015],[-.22,.3,.27,0,-.035],[.12,.32,.28,0,-.05],[.31,.25,.235,0,-.06],[.4,.145,.15,0,-.04]],[0,0,0],ceramic);
   plate(head,.38,.34,.075,[0,.245,.225],white,'spear',[-.15,0,0]);
-  plate(head,.105,.4,.135,[0,.22,.275],white,'taper');
-  const crown=group(head,'Forehead sensor',[0,.305,.31]);plate(crown,.22,.18,.095,[0,0,0],ceramic,'spear');plate(crown,.086,.075,.025,[0,.035,.061],sensor,'panel',[],.004);
+  plate(head,.15,.39,.12,[0,.23,.275],white,'taper');
+  const crown=group(head,'Forehead sensor',[0,.305,.31]);plate(crown,.22,.18,.095,[0,0,0],ceramic,'spear');plate(crown,.1,.092,.025,[0,.035,.061],sensor,'panel',[],.004);
   plate(head,.39,.087,.08,[0,.12,.331],navy,'taper');
   for(const side of [-1,1]){
     const ear=group(head,'Helmet ear housing '+side,[side*.31,-.05,-.045]);
@@ -137,23 +172,23 @@ export function createUnicornModel() {
     plate(cheek,.115,.32,.095,[0,0,0],ceramic,'spear',[0,-side*.2,-side*.14]);plate(cheek,.055,.21,.025,[side*.005,-.025,.06],white,'taper');move(cheek,[side*.045,.015,-.025],[0,side*.18,-side*.03],[.2,.47]);
   }
   const face=group(head,'Destroy face',[0,-.105,.325]);
-  plate(face,.275,.29,.09,[0,-.025,.015],white,'face');plate(face,.292,.086,.05,[0,.12,.04],navy,'taper');
+  plate(face,.3,.31,.09,[0,-.025,.015],white,'face');plate(face,.292,.086,.05,[0,.12,.04],navy,'taper');
   for(const side of [-1,1]){
     plate(face,.111,.039,.023,[side*.075,.123,.075],eye,[[-.5,-.3],[.45,-.5],[.5,.24],[-.5,.5]],[0,0,side*.13],.002);
     plate(face,.046,.15,.035,[side*.126,-.036,.069],pale,'spear',[0,0,-side*.2]);
     seam(face,[[side*.035,.005,.074],[side*.079,-.041,.074],[side*.089,-.092,.074]],.0025,navy);
   }
-  plate(face,.055,.071,.035,[0,.036,.083],white,'spear');plate(face,.078,.103,.07,[0,-.172,.026],chin,'taper');
+  plate(face,.055,.071,.035,[0,.036,.083],white,'spear');plate(face,.083,.12,.075,[0,-.181,.04],chin,'taper');
   for(let n=0;n<2;n++)plate(face,.088,.011,.013,[0,-.031-n*.034,.071],navy,'panel',[],.001);
   const mask=group(head,'Rotating Unicorn mask',[0,.095,.414]);
   plate(mask,.3,.39,.07,[0,-.175,.01],ceramic,'face');plate(mask,.081,.3,.025,[0,-.153,.058],white,'spear');seam(mask,[[0,-.025,.078],[0,-.29,.078]],.0025,pale);move(mask,[0,.12,-.18],[Math.PI*.96,0,0],[.1,.39]);
   for(const side of [-1,1]){
     const horn=group(head,'Opening V-fin '+side,[side*.021,.386,.301]);
-    plate(horn,.085,1.04,.05,[side*.009,.495,0],gold,'fin',[],.005);
-    plate(horn,.083,1.025,.009,[side*.009,.493,.034],white,'fin',[],.002);
+    plate(horn,.112,1.14,.05,[side*.009,.545,0],gold,'fin',[],.005);
+    plate(horn,.109,1.125,.009,[side*.009,.543,.034],white,'fin',[],.002);
     plate(horn,.018,.86,.008,[side*.018,.43,-.031],goldEdge,'fin',[],.001);
     seam(horn,[[side*.018,.09,.042],[side*.018,.82,.042]],.002,pale);
-    move(horn,[side*.016,.005,.02],[0,side*Math.PI,side*.86],[.18,.53]);
+    move(horn,[side*.016,.005,.02],[0,side*Math.PI,side*.96],[.18,.53]);
   }
   move(head,[0,.13,0],[0,0,0],[.18,.55]);
 
@@ -161,30 +196,41 @@ export function createUnicornModel() {
   for(const side of [-1,1]){
     const arm=group(root,'Articulated arm '+side,[side*1.145,5.89,-.015],side<0?'magnum':'shield');arm.rotation.z=side*.055;assembly(arm,[side*.68,.13,0]);
     joint(arm,[0,0,0],.235,.4);
-    const core=group(arm,'Shoulder subframe',[side*.13,.07,0]);loft(core,[[-.27,.31,.27],[-.14,.4,.33],[.15,.32,.28]],[0,0,0],frame);psychoPlate(core,.63,.22,.1,[0,.005,.31],'wing');
-    const shoulder=group(arm,'Shoulder crown '+side,[side*.18,.24,.01]);
-    loft(shoulder,[[-.24,.34,.28,side*.06,0],[-.12,.46,.39,0,0],[.15,.4,.34,-side*.035,0],[.25,.26,.23,-side*.09,-.01]],[0,0,0],ceramic,'y',[0,0,-side*.14]);
-    plate(shoulder,.69,.12,.045,[0,.115,.345],white,'wing',[0,0,-side*.1]);
-    seam(shoulder,[[-.27,-.01,.39],[.04,.015,.39],[.25,-.075,.36]],.0035,navyEdge);
-    decal(shoulder,side<0?'E.F.S.F.':'RX-0',.29,.07,[side*.08,.032,.397]);bolt(shoulder,[-side*.25,-.075,.39],.015);move(shoulder,[side*.14,.13,.02],[0,-side*.045,-side*.06],[.3,.73]);
-    const louvre=group(arm,'Shoulder outer sliding louvre',[side*.535,-.095,-.015]);
-    loft(louvre,[[-.36,.075,.26],[-.24,.11,.35],[.16,.09,.33],[.28,.05,.22]],[0,0,0],ceramic,'y',[0,0,-side*.1]);
-    plate(louvre,.095,.28,.022,[0,-.04,.35],pale,'spear');move(louvre,[side*.095,-.03,.015],[0,0,-side*.1],[.4,.79]);
+    const core=group(arm,'Shoulder subframe',[side*.13,.07,0]);loft(core,[[-.27,.31,.27],[-.14,.4,.33],[.15,.32,.28]],[0,0,0],frame);psychoPlate(core,.71,.38,.13,[0,.035,.36],'wing');shutter(core,.74,.41,[0,.035,.439],'wing',[0,.125,-.29]);
+    const shoulder=group(arm,'Faceted shoulder crown '+side,[side*.18,.24,.19]);
+    const shoulderShape=[[-.45,-.18],[.35,-.47],[.5,.2],[.27,.5],[-.39,.36]].map(([x,y])=>[x*side,y]);
+    plate(shoulder,.97,.49,.61,[0,0,0],ceramic,shoulderShape,[0,0,-side*.07],.018);
+    plate(shoulder,.84,.09,.53,[-side*.035,.18,.01],white,'wing',[0,0,-side*.09],.012);
+    seam(shoulder,[[side*-.29,.075,.325],[side*.06,.045,.325],[side*.3,-.065,.325]],.003,pale);
+    decal(shoulder,side<0?'E.F.S.F.':'RX-0',.3,.063,[side*.03,.065,.328]);
+    bolt(shoulder,[-side*.3,-.065,.33],.014);move(shoulder,[side*.12,.18,.02],[0,-side*.045,-side*.06],[.3,.73]);
+    const louvre=group(arm,'Shoulder lower angular blade',[side*.23,-.18,.395]);
+    plate(louvre,.8,.34,.18,[0,0,0],white,[[-.48,.4],[.42,.23],[.32,-.5],[-.35,-.17]].map(([x,y])=>[x*side,y]),[0,0,-side*.07],.017);
+    plate(louvre,.34,.065,.025,[side*.045,-.05,.112],pale,'taper',[0,0,-side*.12]);
+    move(louvre,[side*.09,-.095,.025],[0,0,-side*.09],[.4,.79]);
+    const shoulderEdge=group(arm,'Shoulder outer blade',[side*.54,-.06,.015]);
+    loft(shoulderEdge,[[-.35,.07,.24],[-.21,.095,.32],[.16,.07,.3],[.25,.04,.2]],[0,0,0],ceramic,'y',[0,0,-side*.14]);
+    move(shoulderEdge,[side*.07,-.025,.015],[0,0,-side*.07],[.4,.8]);
     const upper=group(arm,'Biceps armour',[side*.055,-.67,-.015]);cylinder(upper,.13,.73,[0,0,0],frame,[0,0,0]);
     for(const sx of [-1,1])rod(upper,[sx*.115,.23,-.08],[sx*.115,-.27,.01],.025,chrome);
     psychoPlate(upper,.32,.56,.16,[0,0,.08],'taper');
     const bicep=loft(upper,[[-.35,.14,.09],[-.24,.195,.14],[.19,.205,.15],[.32,.15,.1]],[0,.005,.16],ceramic);move(bicep,[0,.035,.075],[0,0,0],[.39,.81]);
     plate(upper,.2,.46,.07,[0,.015,-.18],white,'taper');
     joint(arm,[side*.07,-1.11,.015],.192,.37);plate(arm,.31,.24,.13,[side*.07,-1.115,.211],navy,'spear');
-    const fore=group(arm,'Forearm moving armour '+side,[side*.09,-1.68,.08]);
+    const fore=group(arm,'Forearm moving armour '+side,[side*.09,-1.68,.08]);fore.scale.x=1.18;
     loft(fore,[[-.47,.14,.15],[-.35,.19,.2],[.18,.235,.24],[.43,.2,.19]],[0,0,0],frame);
-    psychoPlate(fore,.32,.72,.12,[0,.035,.19],'taper');
-    for(const sx of [-1,1]){
-      const leaf=group(fore,'Forearm sliding shell '+sx,[sx*.105,.015,.267]);
-      loft(leaf,[[-.47,.065,.045],[-.34,.105,.079],[.24,.125,.092],[.42,.095,.06]],[0,0,0],ceramic);
-      plate(leaf,.12,.33,.02,[0,-.17,.084],white,'spear');seam(leaf,[[-sx*.035,.27,.1],[-sx*.035,.08,.1],[sx*.025,.025,.1]],.003,pale);
-      move(leaf,[sx*.055,-.025,.06],[0,sx*.065,0],[.4,.84]);if(sx===side)decal(leaf,'01',.085,.042,[0,.25,.107]);
-    }
+    psychoPlate(fore,.5,.78,.15,[0,.015,.22],'taper');
+    shutter(fore,.53,.8,[0,.015,.34],'taper',[0,.07,-.25]);
+    const upperFore=group(fore,'Upper diagonal forearm armour',[0,.255,.322]);
+    plate(upperFore,.57,.43,.15,[0,0,0],ceramic,[[-.44,-.45],[.49,-.12],[.46,.38],[.25,.5],[-.41,.42]],[],.02);
+    plate(upperFore,.31,.15,.03,[0,.095,.099],white,'taper');
+    move(upperFore,[0,.075,.04],[0,side*.035,0],[.4,.83]);
+    const middleFore=group(fore,'Middle diagonal forearm armour',[0,-.105,.337]);
+    plate(middleFore,.55,.32,.14,[0,0,0],ceramic,[[-.45,-.16],[.4,-.5],[.5,.3],[-.43,.5]],[],.02);
+    seam(middleFore,[[-.15,.04,.089],[.1,-.035,.089]],.003,pale);move(middleFore,[0,-.015,.045],[0,0,0],[.42,.85]);
+    const wristFore=group(fore,'Lower diagonal forearm armour',[0,-.37,.322]);
+    plate(wristFore,.45,.22,.13,[0,0,0],ceramic,[[-.36,-.5],[.32,-.5],[.49,.4],[-.44,.06]],[],.018);
+    move(wristFore,[0,-.085,.035],[0,-side*.04,0],[.43,.86]);decal(upperFore,'01',.1,.04,[side*.145,.08,.105]);
     const edge=loft(fore,[[-.42,.045,.11],[-.27,.085,.18],[.25,.085,.22],[.4,.045,.17]],[side*.265,.005,-.035],ceramic,'y',[0,0,-side*.04]);move(edge,[side*.035,0,.005],[0,0,0],[.45,.84]);
     const back=loft(fore,[[-.38,.12,.045],[.23,.18,.075],[.36,.13,.05]],[0,.035,-.23],white);move(back,[0,.015,-.06],[0,0,0],[.43,.83]);
     cylinder(fore,.046,.67,[0,.2,-.35],pale,[0,0,0]);cylinder(fore,.064,.06,[0,.55,-.35],navy,[0,0,0]);
@@ -200,7 +246,7 @@ export function createUnicornModel() {
   }
 
   // Long, unmistakable Beam Magnum with stepped muzzle and five separate E-pacs.
-  const weapon=group(root,'Beam Magnum',[-1.265,3.415,.53],'magnum');weapon.rotation.z=-.09;assembly(weapon,[-.85,-.025,.22]);
+  const weapon=group(root,'Beam Magnum',[-1.265,3.415,.53],'magnum');weapon.visible=equipment;weapon.rotation.z=-.09;assembly(weapon,[-.85,-.025,.22]);
   loft(weapon,[[-.76,.15,.16],[-.62,.205,.21],[.32,.2,.21],[.5,.14,.16]],[0,0,0],navy);
   plate(weapon,.29,.84,.07,[0,-.12,.235],navyEdge,'taper');
   loft(weapon,[[-2.01,.084,.09],[-1.85,.12,.13],[-.75,.13,.14],[-.61,.11,.12]],[0,0,.015],frame);
@@ -216,7 +262,7 @@ export function createUnicornModel() {
   decal(weapon,'BM / E-PAC',.24,.058,[0,-.24,.281],[], '#acbfce');seam(weapon,[[-.1,-.51,.266],[.1,-.51,.266]],.003,chrome);
 
   // Four white leaves conceal the shield's X-frame until they move apart.
-  const shield=group(root,'Shield / I-field',[1.705,4.12,.58],'shield');shield.rotation.set(.025,-.1,-.065);assembly(shield,[.81,.1,.16]);
+  const shield=group(root,'Shield / I-field',[1.705,4.12,.58],'shield');shield.visible=equipment;shield.rotation.set(.025,-.1,-.065);assembly(shield,[.81,.1,.16]);
   plate(shield,1.05,2.68,.13,[0,-.02,0],navy,'shield');
   psychoPlate(shield,.13,2.35,.08,[0,.005,.09],'spear');psychoPlate(shield,.88,.125,.08,[0,.2,.1]);
   for(const sx of [-1,1])for(const sy of [-1,1]){
@@ -230,50 +276,67 @@ export function createUnicornModel() {
   const field=group(shield,'I-field centre',[0,.2,.255]);plate(field,.29,.31,.12,[0,0,0],ceramic,'panel');cylinder(field,.085,.055,[0,0,.089],steel,[Math.PI/2,0,0],.085,32);cylinder(field,.046,.06,[0,0,.097],navy,[Math.PI/2,0,0],.046,32);move(field,[0,0,.055],[0,0,0],[.5,.88]);
   decal(shield,'E.F.S.F. / UNICORN',.45,.07,[0,-1.07,.103]);
 
-  // Tall lower legs with a pinched ankle, flared calf and sloping armoured boots.
+  // Splayed legs: slim hips, strong thighs, black round knees, broad faceted
+  // calves and long navy toes. The red diagonal cuts emerge as armour separates.
   for(const side of [-1,1]){
-    const leg=group(root,'Leg '+side,[side*.495,0,0],'frame');leg.rotation.z=-side*.016;assembly(leg,[side*.31,-.025,0]);
-    joint(leg,[0,3.54,0],.205,.38);cylinder(leg,.13,1.1,[0,3.03,-.025],frame,[0,0,0]);
-    loft(leg,[[2.61,.18,.2],[2.74,.22,.24],[3.35,.25,.25],[3.55,.19,.19]],[0,0,0],frame);
-    psychoPlate(leg,.35,.77,.13,[0,3.1,.205],'taper');
+    const leg=group(root,'Leg '+side,[side*.98,.015,0],'frame');leg.rotation.z=side*.105;assembly(leg,[side*.28,-.025,0]);
+    joint(leg,[0,3.54,0],.235,.46);cylinder(leg,.15,1.1,[0,3.03,-.025],frame,[0,0,0]);
+    loft(leg,[[2.62,.22,.23],[2.8,.29,.28],[3.35,.3,.28],[3.58,.23,.22]],[0,0,0],frame);
+    psychoPlate(leg,.54,.85,.14,[0,3.1,.25],'taper');
+    shutter(leg,.56,.88,[0,3.1,.344],'taper',[0,.09,-.25]);
+    const thighUpper=group(leg,'Upper diagonal thigh armour',[0,3.25,.315]);
+    plate(thighUpper,.62,.61,.16,[0,0,0],ceramic,[[-.46,-.16],[.4,-.5],[.5,.34],[.3,.5],[-.4,.48]],[],.024);
+    plate(thighUpper,.41,.31,.032,[0,.1,.102],white,'taper');
+    move(thighUpper,[0,.07,.035],[0,side*.025,0],[.4,.82]);
+    const thighLower=group(leg,'Lower diagonal thigh armour',[0,2.81,.335]);
+    plate(thighLower,.62,.55,.16,[0,0,0],ceramic,[[-.3,-.5],[.3,-.5],[.47,.15],[-.45,.5],[-.5,.08]],[],.023);
+    seam(thighLower,[[-.17,-.12,.101],[.12,-.12,.101],[.17,-.04,.101]],.003,pale);
+    move(thighLower,[0,-.07,.035],[0,-side*.025,0],[.42,.84]);
+    for(const sx of [-1,1])loft(leg,[[2.71,.06,.13],[2.9,.11,.21],[3.4,.11,.22],[3.52,.065,.13]],[sx*.29,0,-.045],white);
+    loft(leg,[[2.7,.19,.055],[2.88,.27,.09],[3.4,.27,.09],[3.52,.19,.04]],[0,0,-.3],white);
+    // Forward circular hinge remains visible below the lifted white knee cap.
+    joint(leg,[0,2.45,.005],.24,.5);
+    cylinder(leg,.184,.09,[0,2.46,.305],black,[Math.PI/2,0,0],.184,40);
+    cylinder(leg,.116,.095,[0,2.46,.312],frame,[Math.PI/2,0,0],.116,40);
+    const knee=group(leg,'Rising knee cap',[0,2.5,.415]);
+    plate(knee,.49,.4,.16,[0,0,0],ceramic,'spear');plate(knee,.28,.14,.035,[0,.06,.105],white,'panel');
+    for(const sx of [-1,1])bolt(knee,[sx*.15,.01,.11],.012);
+    move(knee,[0,.22,.11],[-.12,0,0],[.43,.84]);
+    loft(leg,[[.62,.18,.2],[.88,.27,.26],[1.4,.34,.32],[1.92,.35,.32],[2.2,.25,.23],[2.28,.18,.16]],[0,0,-.035],frame);
+    psychoPlate(leg,.59,.65,.16,[0,1.92,.28],'shin');
+    shutter(leg,.61,.68,[0,1.92,.42],'shin',[0,.12,-.27]);
+    const shinTop=group(leg,'Opening upper shin armour',[0,2.08,.39]);
+    plate(shinTop,.62,.51,.17,[0,0,0],ceramic,[[-.45,-.5],[.38,-.25],[.5,.33],[.24,.5],[-.35,.5]],[],.022);
+    plate(shinTop,.24,.16,.03,[0,.08,.109],pale,'panel');
+    move(shinTop,[0,.12,.09],[-.09,0,0],[.44,.85]);
+    const shin=group(leg,'Sculpted central shin armour',[0,1.35,.38]);
+    loft(shin,[[-.66,.17,.045],[-.51,.23,.085],[-.08,.28,.115],[.43,.31,.125],[.63,.24,.08]],[0,0,0],ceramic);
+    plate(shin,.36,.81,.028,[0,.02,.144],white,'spear');
+    seam(shin,[[-.13,.34,.151],[-.13,.13,.151],[.035,.04,.151],[.035,-.36,.109]],.003,pale);
+    decal(shin,side<0?'UNICORN':'E.F.S.F.',.2,.043,[0,-.42,.125]);move(shin,[0,-.065,.055],[.02,0,0],[.46,.88]);
     for(const sx of [-1,1]){
-      const thigh=group(leg,'Thigh sliding armour '+sx,[sx*.12,3.08,.28]);
-      loft(thigh,[[-.48,.075,.045],[-.33,.115,.08],[.3,.125,.095],[.47,.09,.06]],[0,0,0],ceramic);
-      plate(thigh,.16,.59,.02,[0,.06,.105],white,'taper');move(thigh,[sx*.06,.04,.035],[0,sx*.04,0],[.4,.84]);
-      if(sx===side)decal(thigh,'RX-0',.13,.043,[0,.25,.121]);
+      const calfLeaf=group(leg,'Flared calf armour '+sx,[sx*.29,1.47,-.065]);
+      loft(calfLeaf,[[-.74,.07,.14],[-.5,.13,.24],[.1,.165,.3],[.55,.135,.25],[.72,.07,.14]],[0,0,0],ceramic);
+      plate(calfLeaf,.18,.62,.035,[sx*.025,.12,.31],white,'taper');
+      seam(calfLeaf,[[0,.44,.31],[0,-.04,.31],[-sx*.055,-.15,.25]],.003,pale);
+      move(calfLeaf,[sx*.055,.025,-.05],[0,0,-sx*.025],[.46,.87]);
+      rod(leg,[sx*.18,.59,-.2],[sx*.18,1.1,-.27],.03,chrome);rod(leg,[sx*.18,.93,-.25],[sx*.18,1.4,-.29],.052,frame);
     }
-    loft(leg,[[2.69,.14,.055],[2.85,.21,.08],[3.4,.21,.08],[3.51,.14,.04]],[0,0,-.27],white);
-    joint(leg,[0,2.49,.005],.215,.44);psychoPlate(leg,.39,.32,.13,[0,2.49,.245],'spear');
-    const knee=group(leg,'Rising knee cap',[0,2.49,.359]);plate(knee,.48,.48,.18,[0,0,0],ceramic,'spear');plate(knee,.23,.16,.035,[0,.08,.115],white,'panel');for(const sx of [-1,1])bolt(knee,[sx*.15,.01,.11],.013);move(knee,[0,.14,.125],[-.07,0,0],[.44,.84]);
-    loft(leg,[[.61,.145,.16],[.86,.19,.21],[1.34,.27,.27],[1.89,.29,.28],[2.2,.21,.19],[2.25,.15,.14]],[0,0,-.035],frame);
-    psychoPlate(leg,.32,1.44,.13,[0,1.48,.24],'shin');
-    for(const sx of [-1,1]){
-      const shin=group(leg,'Tapering shin armour '+sx,[sx*.115,1.47,.326]);
-      loft(shin,[[-.82,.055,.035],[-.68,.082,.055],[-.2,.113,.095],[.4,.14,.115],[.69,.115,.08],[.8,.055,.035]],[0,0,0],ceramic);
-      plate(shin,.135,.87,.02,[sx*.012,.12,.13],white,'spear');
-      seam(shin,[[-sx*.04,.56,.13],[-sx*.04,.31,.13],[sx*.03,.21,.13],[sx*.03,-.29,.103]],.003,pale);
-      decal(shin,side<0?'UNICORN':'E.F.S.F.',.165,.043,[0,-.43,.102]);move(shin,[sx*.066,.018,.065],[0,sx*.04,0],[.46,.88]);
-    }
-    const calf=group(leg,'Sculpted calf shell',[0,1.45,-.265]);
-    loft(calf,[[-.71,.13,.085],[-.54,.2,.14],[-.12,.29,.205],[.41,.285,.19],[.65,.19,.11],[.72,.12,.06]],[0,0,0],ceramic);
-    vents(calf,.28,.28,[0,.22,-.219],5,black,[0,Math.PI,0]);move(calf,[0,.025,-.13],[.065,0,0],[.46,.87]);
-    for(const sx of [-1,1]){
-      const sideCalf=loft(leg,[[.78,.045,.1],[1.0,.085,.18],[1.7,.11,.23],[2.0,.07,.17],[2.1,.035,.1]],[sx*.265,0,-.02],pale);move(sideCalf,[sx*.026,0,0],[0,0,0],[.52,.9]);
-      rod(leg,[sx*.16,.59,-.18],[sx*.16,1.02,-.23],.029,chrome);rod(leg,[sx*.16,.88,-.215],[sx*.16,1.4,-.25],.048,frame);
-    }
-    joint(leg,[0,.56,.03],.145,.46);
-    const cuff=group(leg,'Floating ankle guard',[0,.6,.12]);
-    loft(cuff,[[-.16,.23,.2],[-.1,.29,.29],[.11,.25,.26],[.17,.2,.2]],[0,0,0],ceramic);plate(cuff,.39,.14,.026,[0,.015,.302],white,'taper');move(cuff,[0,.055,.03],[0,0,0],[.53,.9]);
-    const boot=group(leg,'Sculpted boot',[0,.2,.3]);
-    // Lengthwise sections: narrow heel, raised instep, wide flat toe.
-    loft(boot,[[-.7,.22,.1,0,-.015],[-.58,.27,.14],[-.12,.3,.16],[.37,.335,.13],[.76,.315,.09,0,-.04],[.84,.23,.065,0,-.045]],[0,0,0],navy,'z');
-    loft(boot,[[-.51,.2,.055,0,.21],[-.31,.245,.075,0,.25],[.01,.265,.08,0,.24],[.28,.29,.075,0,.18],[.66,.285,.04,0,.095],[.75,.21,.02,0,.08]],[0,0,0],ceramic,'z');
-    loft(boot,[[.27,.265,.04,0,.175],[.39,.286,.04,0,.15],[.66,.275,.03,0,.105],[.71,.21,.015,0,.09]],[0,0,0],white,'z');
-    seam(boot,[[-.23,.12,.74],[.23,.12,.74]],.0045,steel);
-    for(let i=0;i<3;i++)plate(boot,.45,.024,.018,[0,-.012-i*.04,.808],frame,'panel',[],.002);
-    plate(boot,.4,.14,.1,[0,.005,-.67],steel,'panel');for(const sx of [-1,1])bolt(boot,[sx*.21,.09,.766],.013);
-    move(boot,[0,0,.075],[0,0,0],[.51,.87]);
-    warning(cuff,[side*.18,.005,.296]);
+    const rearCalf=loft(leg,[[.76,.17,.07],[1.0,.28,.12],[1.62,.37,.15],[2.02,.27,.1],[2.16,.18,.055]],[0,0,-.37],white);
+    vents(leg,.3,.3,[0,1.75,-.532],5,black,[0,Math.PI,0]);move(rearCalf,[0,.025,-.11],[.035,0,0],[.46,.87]);
+    joint(leg,[0,.56,.03],.16,.52);
+    const cuff=group(leg,'Floating ankle guard',[0,.63,.14]);
+    loft(cuff,[[-.19,.27,.22],[-.09,.35,.34],[.13,.3,.31],[.23,.22,.22]],[0,0,0],ceramic);
+    plate(cuff,.42,.2,.04,[0,.025,.351],white,'taper');plate(cuff,.18,.13,.025,[0,.055,.38],black,'panel');
+    move(cuff,[0,.045,.03],[0,0,0],[.53,.9]);
+    const boot=group(leg,'Sculpted splayed boot',[0,.21,.32]);boot.rotation.set(0,side*.12,-side*.105);
+    loft(boot,[[-.7,.24,.11,0,-.015],[-.58,.29,.15],[-.12,.34,.17],[.37,.37,.14],[.85,.33,.085,0,-.04],[.95,.25,.055,0,-.045]],[0,0,0],navy,'z');
+    // The ankle cover ends before the long dark blue toe, as on RX-0.
+    loft(boot,[[-.51,.23,.055,0,.21],[-.31,.285,.085,0,.25],[.01,.3,.09,0,.24],[.28,.315,.075,0,.17],[.5,.29,.035,0,.1]],[0,0,0],ceramic,'z');
+    seam(boot,[[-.26,.095,.87],[.26,.095,.87]],.004,steel);
+    for(let i=0;i<3;i++)plate(boot,.48,.022,.018,[0,-.02-i*.035,.914],frame,'panel',[],.002);
+    plate(boot,.44,.14,.1,[0,.005,-.67],steel,'panel');for(const sx of [-1,1])bolt(boot,[sx*.23,.07,.89],.012);
+    move(boot,[0,0,.065],[0,0,0],[.51,.87]);warning(cuff,[side*.19,.005,.357]);
   }
 
   // Twin verniers and independent rear armour give the back the same fidelity.
@@ -293,15 +356,15 @@ export function createUnicornModel() {
   }
 
   const anchors={head:new THREE.Vector3(0,7.2,.48),frame:new THREE.Vector3(.15,5.73,.66),magnum:new THREE.Vector3(-1.31,2.8,.83),shield:new THREE.Vector3(1.71,4.3,.94),backpack:new THREE.Vector3(0,6,-1.02)};
-  const baseDark=new THREE.Color(0x3b0a16),litRed=new THREE.Color(0x980012);let currentMode=0,currentExplosion=0;
+  const baseDark=new THREE.Color(0x3b0a16),litRed=new THREE.Color(0xb00018);let currentMode=0,currentExplosion=0;
   function apply(){
     for(const a of assemblies)a.o.position.copy(a.base).addScaledVector(a.delta,currentExplosion);
     for(const m of moves){const t=smooth(currentMode,...m.phase);m.o.position.copy(m.base).addScaledVector(m.delta,t);m.o.rotation.set(m.rot.x+m.turn.x*t,m.rot.y+m.turn.y*t,m.rot.z+m.turn.z*t);const e=assemblies.find(a=>a.o===m.o);if(e)m.o.position.addScaledVector(e.delta,currentExplosion);}
-    const glow=smooth(currentMode,.21,.9);psycho.color.copy(baseDark).lerp(litRed,glow);psycho.emissiveIntensity=glow*1.3;psychoEdge.emissiveIntensity=glow*1.05;thruster.emissiveIntensity=.16+glow*.65;
+    const glow=smooth(currentMode,.21,.9);psycho.color.copy(baseDark).lerp(litRed,glow);psycho.emissiveIntensity=glow*.2;psychoEdge.emissiveIntensity=glow*.18;thruster.emissiveIntensity=.16+glow*.65;
     root.userData.mode=currentMode;root.userData.exploded=currentExplosion;
   }
   function setMode(t){currentMode=clamp(t);apply();}function setExploded(t){currentExplosion=clamp(t);apply();}
-  function animate(time){psycho.emissiveIntensity=smooth(currentMode,.21,.9)*1.3*(1+Math.sin(time*.0018)*.04);}
+  function animate(time){psycho.emissiveIntensity=smooth(currentMode,.21,.9)*.2*(1+Math.sin(time*.0018)*.04);}
   setMode(0);setExploded(0);let triangles=0,meshes=0;root.traverse(o=>{if(o.isMesh){meshes++;triangles+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3;}});
   return {root,anchors,setMode,setExploded,animate,materials,textures,stats:{meshes,triangles},dispose(){root.traverse(o=>o.geometry?.dispose());for(const m of materials)m.dispose();for(const t of textures)t.dispose();}};
 }
