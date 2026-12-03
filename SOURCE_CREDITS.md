@@ -24,21 +24,17 @@ The scoped foil CSS and the `glitter.png`, `geometric.png` and `grain.webp` text
 
 The user's [Douyin reference](https://v.douyin.com/JopEEc4ryCQ/) resolved to [video 7697880325866687779](https://www.douyin.com/video/7697880325866687779). A sign-in gate prevented viewing the video. The site follows the user's description of a glowing, rotating card; it is not claimed to reproduce unseen video frames or use the video's code or media.
 
-## Gundam: detailed transformation showcase
+## Gundam: original local model and transformation
 
-The primary **Transformation showcase** presents [Gundam Unicorn Transform](https://sketchfab.com/3d-models/gundam-unicorn-transform-42163d32995d4aa0bdf983f035b4d3dc) by [kurojishi](https://sketchfab.com/kurojishi), through the author's public Sketchfab embed. The public model metadata checked on 2 December 2026 records **377,328 triangles** and an original **8.708-second transformation animation**. The site's ACTIVATE NT-D / RETURN TO UNICORN controls use that existing animation, rather than claiming it as newly authored work.
+The current RX-0-inspired 3D geometry is authored for this student website in `modules/unicorn-model.js`. Its `createUnicornModel()` factory builds the armour, inner frame, helmet, split antenna, weapons, shield and backpack, with surface detail and materials generated in code. The transformation is authored for this geometry: the armour moves, the face cover changes and the single horn opens into a V-fin as the psycho-frame becomes visible.
 
-The model is **not downloadable** and no redistribution licence is asserted. No author mesh, texture or animation file is downloaded, copied into this repository or redistributed. The author's visible viewer branding is preserved, and a linked author credit remains below the experience. The public embed and its source record are documented in `assets/gundam/sketchfab-source.json`.
+`modules/unicorn-stage.js` renders the local model directly in the page. Dragging rotates it. A click switches between Unicorn Mode and Destroy Mode with an approximately **3.2-second transition**, and another click reverses the transition. A second model view below carries five part markers and short equipment descriptions.
 
-`modules/sketchfab-unicorn.js` controls the embed using the official [Sketchfab Viewer API](https://sketchfab.com/developers/viewer/functions) and [Viewer SDK 1.12.1](https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js). The viewer requests `dnt: 1`; this is a viewer setting, not a claim that the third-party service makes no network requests. The detailed showcase requires an internet connection and availability of Sketchfab.
+This original student model is based on the Unicorn character and mechanical design. Character and product rights remain with **BANDAI / SOTSU / SUNRISE**. It is not official BANDAI CAD, a parts-accurate kit or an assembly guide. The machine reference is the [official Gundam RX-0 entry](https://gget.ggame.jp/en/titles/detail.php?t=i3gcv8kx). The older [Unicorn OVA machine page](https://www.gundam-unicorn.net/ova/ms/01.html) now redirects to the current Gundam portal.
 
-## Gundam: separate original assembly exploration
+The user supplied a [COREPLAYER / Douyin transformation reference](https://v.douyin.com/JAxG3DsUatc/) to explain the desired interaction: one click changes form and the next restores it. The link resolved to Douyin video 7390664008740769033, but the page returned a server error during review. The implementation follows the user's stated one-click interaction; no unseen video frames are claimed, and the reference video's media and code are not included.
 
-The secondary **Assembly exploration** is a separately authored RX-0-inspired geometry study in `modules/unicorn-model.js`, containing **479 meshes and 43,828 triangles**. It supplies local part markers, equipment descriptions, assembly separation and a staged transformation of approximately **4.8 seconds**. Its geometry and animation are distinct from kurojishi's embedded model and original animation. The approximately nine-second showcase and this local assembly study are labelled as separate experiences.
-
-This procedural study is not official BANDAI CAD, a parts-accurate kit or an assembly guide. Mechanical and character design rights remain with SOTSU / SUNRISE. The machine reference is the [official Gundam RX-0 entry](https://gget.ggame.jp/en/titles/detail.php?t=i3gcv8kx). The older [Unicorn OVA machine page](https://www.gundam-unicorn.net/ova/ms/01.html) now redirects to the current Gundam portal.
-
-The local assembly renderer uses **Three.js r170**, bundled at `assets/vendor/three.module.js`. Source: [Three.js package 0.170.0](https://registry.npmjs.org/three/-/three-0.170.0.tgz), [project repository](https://github.com/mrdoob/three.js). The MIT licence and “Copyright © 2010–2024 three.js authors” are preserved in `assets/vendor/three-LICENSE.txt`.
+The renderer uses **Three.js r170**, bundled at `assets/vendor/three.module.js`. Source: [Three.js package 0.170.0](https://registry.npmjs.org/three/-/three-0.170.0.tgz), [project repository](https://github.com/mrdoob/three.js). The MIT licence and “Copyright © 2010–2024 three.js authors” are preserved in `assets/vendor/three-LICENSE.txt`.
 
 ## Gundam: actual merchandise photography
 
