@@ -1,17 +1,24 @@
 GUNDAM EXPERIENCE MODULE
+Updated 4 December 2026
 
-Original geometry: stylised RX-0-inspired interactive assembly created for this academic prototype. Not an official BANDAI CAD model, not a parts-accurate building guide, and not derived from a downloaded model.
+PHOTO-BASED UNICORN VIEW
+unicorn-destroy-original.png is the exact user-supplied Destroy Mode photograph. The original pixels and visible ©SOTSU・SUNRISE footer are preserved.
+Source upload: codex-clipboard-e56910c2-383a-4dfe-98c4-1c56056a84cb.png
+SHA-256: 8947b567afb0e637f7786e8e479311255530b49b4b8c1b2980a730abd525b6cf
+Photographer and original publication are not independently verified. This is a supplied photograph, not asserted to be an official BANDAI product asset.
 
-Unicorn Gundam character/mechanical design rights: SOTSU / SUNRISE. Official product images: BANDAI SPIRITS.
+unicorn-normal-photo-concept.png is an AI-edited closed-armour concept derived from that photograph with built-in ImageGen on 4 December 2026. The source pose, black background and copyright footer are retained. Minor panel details or kit engineering can differ.
+SHA-256: 75caa9d1e6ed00ea548dbb6afed2bb50919217612e6ba8eca889fe9c3bbb24bf
 
-Machine/transformation reference: https://gget.ggame.jp/en/titles/detail.php?t=i3gcv8kx
-Official original title site redirects to the current Gundam portal: https://www.gundam-unicorn.net/ova/ms/01.html
+Image wipe/crossfade and modest drag tilt are a photo-based demonstration. No full 360-degree view, articulated 3D geometry or physical armour movement is claimed.
+The five visible-area markers are head, psycho-frame, forearm armour, leg armour and beam-saber hilt.
+Complete public asset record and edit prompt: photo-sources.json
 
-Three.js r170: https://registry.npmjs.org/three/-/three-0.170.0.tgz ; MIT license retained in ../vendor/three-LICENSE.txt. No external CDN runtime dependency.
+Unicorn Gundam character/mechanical-design rights: BANDAI / SOTSU / SUNRISE.
+Machine reference: https://gget.ggame.jp/en/titles/detail.php?t=i3gcv8kx
 
-A CC-BY Unicorn model was considered, but its download endpoint required authorisation. It was not downloaded, extracted from a viewer or used in this prototype.
-
-AI concept posters are labelled separately from the actual official merchandise photographs. Product prices and availability are not asserted locally.
+OFFICIAL MERCHANDISE PHOTOGRAPHY
+The following three product photographs are official BANDAI SPIRITS assets. They are separate from the supplied photograph, its AI edit and the labelled AI concept posters. Product prices and availability are not asserted locally.
 
 rg-unicorn
 https://www.bandaispirits.co.jp/products/search/detail.php?grp_id=5325&prd_id=4549660167419000

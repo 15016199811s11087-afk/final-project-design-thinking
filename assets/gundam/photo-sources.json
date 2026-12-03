@@ -1,0 +1,42 @@
+{
+  "updated_local_date": "2026-12-04",
+  "display_type": "Photo-based wipe/crossfade with modest perspective tilt",
+  "default": "Destroy Mode original supplied photograph",
+  "source_upload_filename": "codex-clipboard-e56910c2-383a-4dfe-98c4-1c56056a84cb.png",
+  "source_credit": "User-supplied photograph bearing ©SOTSU・SUNRISE; photographer and original publication not independently verified",
+  "original_preserved_byte_for_byte": true,
+  "assets": [
+    {
+      "file": "unicorn-destroy-original.png",
+      "role": "Unchanged source photograph and default Destroy Mode view",
+      "width": 1000,
+      "height": 1500,
+      "bytes": 1115816,
+      "sha256": "8947b567afb0e637f7786e8e479311255530b49b4b8c1b2980a730abd525b6cf"
+    },
+    {
+      "file": "unicorn-normal-photo-concept.png",
+      "role": "AI-edited closed-armour concept derived from the supplied photograph",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1692514,
+      "sha256": "75caa9d1e6ed00ea548dbb6afed2bb50919217612e6ba8eca889fe9c3bbb24bf"
+    }
+  ],
+  "ai_tool": "Built-in ImageGen",
+  "ai_edit_date": "2026-12-04",
+  "ai_edit_prompt": "Use case: precise-object-edit\nAsset type: a photo-based website demonstration of Unicorn Gundam in its closed Unicorn Mode.\nEdit target: the attached full-length model photograph. This is a precise edit of that same photograph, NOT a new robot, new composition or reinterpretation.\n\nPrimary request: change this Destroy Mode model into its closed Unicorn Mode while preserving the original photograph's identity with extremely high fidelity.\nChange only these transformation elements:\n1. Close the white armour over all translucent ruby-red psycho-frame openings in the chest, shoulders, waist/skirt, arms, thighs, knees and shins. Replace the exposed red gaps with properly meeting angular white armour plates and tight panel seams. Keep every surrounding existing armour panel's shape, scale, surface details and tiny markings as close to the original as possible.\n2. Fold the two long gold V-fin antennae together into one long straight white single horn centred on the forehead, the characteristic Unicorn Mode horn. The closed exterior of the horn is white, not gold.\n3. Close the white Unicorn face cover over the exposed Gundam eyes, mouth and red chin, making the characteristic smooth angular closed Unicorn mask. Preserve the helmet's original size, ear/cheek pods and green forehead sensor.\n\nStrict invariants: same exact full-body pose and stance; same head, shoulder, torso, waist, hand, thigh, shin and foot proportions; same position of both hands and fingers; same navy blue pointed feet and white ankle shells; same backpack and visible beam-saber handles; same camera angle and perspective; same crop and full-length composition with both feet entirely visible; same photographic model-kit materials and fine engraving; same studio lighting, shadows, black backdrop and black tabletop. Preserve the small printed decals. Preserve the original copyright footer exactly: “©SOTSU・SUNRISE” at the bottom in its existing position, white on black.\n\nNo added rifle, shield, pedestal, UI, labels, flames, characters, scenery, logos or decorative effects. No chibi, no cartoon, no low-poly mesh appearance. The result must look like the exact same photographed collectible model with its armour closed, not a redesigned or replacement model.\nPortrait 2:3 composition matching the source photograph.\n",
+  "rights": "Character and mechanical-design rights remain with BANDAI / SOTSU / SUNRISE. Visible ©SOTSU・SUNRISE footer preserved.",
+  "limitations": [
+    "The normal form is a labelled AI-edited concept; minor seams, decals or kit engineering may differ.",
+    "The interaction changes images and the photo plane angle. It is not full 360-degree viewing or articulated physical transformation."
+  ],
+  "visible_part_ids": {
+    "head": "Head and antenna",
+    "frame": "Psycho-frame",
+    "arm": "Forearm armour",
+    "leg": "Leg armour",
+    "backpack": "Beam-saber hilt"
+  },
+  "passport_rule": "One user-initiated form change plus three distinct part-marker selections earns one Gundam discovery. Repetition does not award the same discovery again."
+}

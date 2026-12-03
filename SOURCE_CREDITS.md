@@ -1,6 +1,6 @@
 # BANDAI — Worlds of Play: source credits
 
-Prepared for the CIS161 Design Thinking final-project prototype, 2 December 2026. This is an independent student concept, not an official BANDAI website, store, partnership or promotion. Character and product rights remain with their respective owners.
+Prepared for the CIS161 Design Thinking final-project prototype, updated 4 December 2026. This is an independent student concept, not an official BANDAI website, store, partnership or promotion. Character and product rights remain with their respective owners.
 
 ## BANDAI identity and history
 
@@ -24,17 +24,17 @@ The scoped foil CSS and the `glitter.png`, `geometric.png` and `grain.webp` text
 
 The user's [Douyin reference](https://v.douyin.com/JopEEc4ryCQ/) resolved to [video 7697880325866687779](https://www.douyin.com/video/7697880325866687779). A sign-in gate prevented viewing the video. The site follows the user's description of a glowing, rotating card; it is not claimed to reproduce unseen video frames or use the video's code or media.
 
-## Gundam: original local model and transformation
+## Gundam: supplied photograph and image-based comparison
 
-The current RX-0-inspired 3D geometry is authored for this student website in `modules/unicorn-model.js`. Its `createUnicornModel({equipment=true})` factory builds the armour, inner frame, helmet, split antenna, weapons, shield and backpack, with surface detail and materials generated in code. The transformation is authored for this geometry: the armour moves, the face cover changes and the single horn opens into a V-fin as the psycho-frame becomes visible.
+The default Destroy Mode image at `assets/gundam/unicorn-destroy-original.png` is the exact user-supplied file `codex-clipboard-e56910c2-383a-4dfe-98c4-1c56056a84cb.png`. It is preserved byte-for-byte, with its visible **©SOTSU・SUNRISE** footer. Its SHA-256 is `8947b567afb0e637f7786e8e479311255530b49b4b8c1b2980a730abd525b6cf`. The supplied file's photographer or original publication has not been independently verified, so it is credited as a user-supplied photograph rather than an official product asset.
 
-`modules/unicorn-stage.js` renders the local model directly in the page. Dragging rotates it. A click switches between Unicorn Mode and Destroy Mode with an approximately **3.2-second transition**, and another click reverses the transition. The main view is unarmed; the second view includes the Beam Magnum and shield, with five part markers and short descriptions. The white chest, diagonal armour cuts, green forehead sensor, flared calves and stance were revised using the user-supplied Unicorn model photograph as a visual reference. The reference photograph is not used as a texture or distributed in the website.
+The closed Unicorn Mode image at `assets/gundam/unicorn-normal-photo-concept.png` is an **AI-edited concept derived from that photograph with built-in ImageGen on 4 December 2026**. The edit closes the white armour over the ruby psycho-frame, changes the gold V-fin to a white single horn and closes the face cover while keeping the source pose, framing, black background and copyright footer. Its SHA-256 is `75caa9d1e6ed00ea548dbb6afed2bb50919217612e6ba8eca889fe9c3bbb24bf`. Minor panel details, decals or exact kit engineering may differ. The normal form is labelled as AI-edited artwork.
 
-This original student model is based on the Unicorn character and mechanical design. Character and product rights remain with **BANDAI / SOTSU / SUNRISE**. It is not official BANDAI CAD, a parts-accurate kit or an assembly guide. The machine reference is the [official Gundam RX-0 entry](https://gget.ggame.jp/en/titles/detail.php?t=i3gcv8kx). The older [Unicorn OVA machine page](https://www.gundam-unicorn.net/ova/ms/01.html) now redirects to the current Gundam portal.
+The interaction uses an image wipe and crossfade between these two pictures. A modest drag tilt changes the photo plane's angle. It does not provide a full 360-degree view, hidden-side reconstruction, articulated 3D geometry or physical armour movement. The lower supplied photograph has five markers for visible areas: head, psycho-frame, forearm armour, leg armour and beam-saber hilt. One user-initiated form change plus three distinct marker selections earns the Gundam Passport discovery once.
 
-The user supplied a [COREPLAYER / Douyin transformation reference](https://v.douyin.com/JAxG3DsUatc/) to explain the desired interaction: one click changes form and the next restores it. The link resolved to Douyin video 7390664008740769033, but the page returned a server error during review. The implementation follows the user's stated one-click interaction; no unseen video frames are claimed, and the reference video's media and code are not included.
+The public provenance record, asset dimensions, hashes and complete edit prompt are in `assets/gundam/photo-sources.json`. Character and mechanical-design rights remain with **BANDAI / SOTSU / SUNRISE**. The [official Gundam RX-0 entry](https://gget.ggame.jp/en/titles/detail.php?t=i3gcv8kx) supplies machine context. The image comparison is a student presentation concept, not official BANDAI CAD or a kit assembly guide.
 
-The renderer uses **Three.js r170**, bundled at `assets/vendor/three.module.js`. Source: [Three.js package 0.170.0](https://registry.npmjs.org/three/-/three-0.170.0.tgz), [project repository](https://github.com/mrdoob/three.js). The MIT licence and “Copyright © 2010–2024 three.js authors” are preserved in `assets/vendor/three-LICENSE.txt`.
+The user's [COREPLAYER / Douyin reference](https://v.douyin.com/JAxG3DsUatc/) explained the desired one-click change and restoration. The link previously resolved to Douyin video 7390664008740769033 but returned a server error during review. Its video, model and code are not included.
 
 ## Gundam: actual merchandise photography
 
@@ -50,7 +50,7 @@ The source records are retained in `assets/gundam/sources.json` and `CREDITS.txt
 
 ## AI hero and collector posters
 
-`gundam-hero.webp`, `poster-unicorn.webp`, `poster-rx78.webp` and `poster-sazabi.webp` are original **AI concept images generated with the built-in ImageGen tool**. They are not official product photographs, documentary images or a substitute for the interactive mesh. The user's Gunpla screenshot supplied style and composition references only; its social profile, phone interface and existing poster text were not reproduced.
+`gundam-hero.webp`, `poster-unicorn.webp`, `poster-rx78.webp` and `poster-sazabi.webp` are original **AI concept images generated with the built-in ImageGen tool**. They are AI concept imagery, separate from the supplied photograph and its labelled closed-armour edit. The user's Gunpla screenshot supplied style and composition references only; its social profile, phone interface and existing poster text were not reproduced.
 
 The exact prompts, reference roles and generation mode are preserved at `design-assets/AI_POSTER_PROMPTS.json`. Poster captions and the hero identify the imagery as AI concept art. The earlier personalised Longki guide and scenes inside the wafer chapter are also AI concept illustrations; further provenance is in `presentation-assets/SOURCE_CREDITS.txt`.
 
